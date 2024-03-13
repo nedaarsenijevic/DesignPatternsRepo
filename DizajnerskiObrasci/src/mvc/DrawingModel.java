@@ -1,16 +1,17 @@
 package mvc;
 
 import java.util.ArrayList;
-import geometry.Point;;
+import geometry.*;
 
 public class DrawingModel {
-	
-	public ArrayList<Point> shapes = new ArrayList<Point>();
-	
-	public void add(Point p)
-	{
+
+	public ArrayList<Shape> shapes = new ArrayList<Shape>();
+
+	public void add(Shape p) {
 		shapes.add(p);
 	}
-	
 
+	public void remove(Shape p) {
+		shapes.remove(p);
+	}
 }
