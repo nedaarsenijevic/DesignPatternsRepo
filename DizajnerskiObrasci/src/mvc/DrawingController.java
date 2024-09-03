@@ -161,100 +161,92 @@ public class DrawingController {
 	}
 
 	public void modify() {
-		int i = frame.getView().getSelected();
-		if (i == -1) {
-			JOptionPane.showMessageDialog(null, "Select an object first", "Error", JOptionPane.ERROR_MESSAGE);
-			return;
-		}
+	    int i = frame.getView().getSelected();
+	    if (i == -1) {
+	        JOptionPane.showMessageDialog(null, "Select an object first", "Error", JOptionPane.ERROR_MESSAGE);
+	        return;
+	    }
 
-		Shape shape = frame.getView().getShape(i);
+	    Shape shape = frame.getView().getShape(i);
 
-		if (shape instanceof Point) {
-			DlgPoint dlgPoint = new DlgPoint();
-			dlgPoint.setPoint((Point) shape);
-			dlgPoint.setVisible(true);
+	    if (shape instanceof Point) 
+	    {
+	        DlgPoint dlgPoint = new DlgPoint();
+	        dlgPoint.setPoint((Point) shape);
+	        dlgPoint.setVisible(true);
 
-			if (dlgPoint.getPoint() != null) {
-				((Point) shape).setX(dlgPoint.getPoint().getX());
-				((Point) shape).setY(dlgPoint.getPoint().getY());
-				// shape.moveTo(dlgPoint.getPoint().getX(), dlgPoint.getPoint().getY()); MOGLO
-				// JE OVAKO
-				shape.setColor(dlgPoint.getPoint().getColor());
-			}
-		}
+	        if (dlgPoint.getPoint() != null) 
+	        {
+	            ((Point) shape).setX(dlgPoint.getPoint().getX());
+	            ((Point) shape).setY(dlgPoint.getPoint().getY());
+	            shape.setColor(dlgPoint.getPoint().getColor());
+	        }
+	    } 
+	    else if (shape instanceof Line) {
+	        DlgLine dlgLine = new DlgLine();
+	        dlgLine.setLine(((Line) shape).getStartPoint(), ((Line) shape).getEndPoint());
+	        dlgLine.setVisible(true);
+	        Line line = dlgLine.getLine();
 
-		else if (shape instanceof Line) {
-			DlgLine dlgLine = new DlgLine();
-			dlgLine.setLine(((Line) shape).getStartPoint(), ((Line) shape).getEndPoint());
-			dlgLine.setVisible(true);
-			Line line = dlgLine.getLine();
+	        if (line != null) {
+	            ((Line) shape).setStartPoint(line.getStartPoint());
+	            ((Line) shape).setEndPoint(line.getEndPoint());
+	            shape.setColor(line.getColor());
+	        }
+	        } else if (shape instanceof Rectangle) 
+	        {
+	        DlgRectangle dlgRectangle = new DlgRectangle();
+	        dlgRectangle.setRectangle((Rectangle) shape);
+	        dlgRectangle.setVisible(true);
+	        Rectangle rect = dlgRectangle.getRectangle();
 
-			if (line != null) {
-				((Line) shape).setStartPoint(line.getStartPoint());
-				((Line) shape).setEndPoint(line.getEndPoint());
-				shape.setColor(line.getColor());
-			}
-		}
+	        if (rect != null) {
+	            ((Rectangle) shape).setUpperLeft(rect.getUpperLeft());
+	            ((Rectangle) shape).setWidth(rect.getWidth());
+	            ((Rectangle) shape).setHeight(rect.getHeight());
+	            shape.setColor(rect.getColor());
+	            ((Rectangle) shape).setFillColor(rect.getFillColor());
+	        }
+	        } else if (shape instanceof Donut) 
+	        {
+	        DlgDonut dlgDonut = new DlgDonut();
+	        dlgDonut.setDonut((Donut) shape);
+	        dlgDonut.setVisible(true);
+	        Donut donut = dlgDonut.getDonut();
 
-		else if (shape instanceof Rectangle) {
-			DlgRectangle dlgRectangle = new DlgRectangle();
-			dlgRectangle.setRectangle((Rectangle) shape);
-			dlgRectangle.setVisible(true);
-			Rectangle rect = dlgRectangle.getRectangle();
+	        if (donut != null) 
+	        {
+	            ((Donut) shape).setCenter(donut.getCenter());
+	            try {
+	                ((Donut) shape).setRadius(donut.getRadius());
+	            } catch (Exception e1) {
+	                e1.printStackTrace();
+	            }
+	            ((Donut) shape).setInnerRadius(donut.getInnerRadius());
+	            shape.setColor(donut.getColor());
+	            ((Donut) shape).setFillColor(donut.getFillColor());
+	        }
+	        } else if (shape instanceof Circle) 
+	        {
+	        DlgCircle dlgCircle = new DlgCircle();
+	        dlgCircle.setCircle((Circle) shape);
+	        dlgCircle.setVisible(true);
+	        Circle circle = dlgCircle.getCircle();
 
-			if (rect != null) {
-				((Rectangle) shape).setUpperLeft(rect.getUpperLeft());
-				((Rectangle) shape).setWidth(rect.getWidth());
-				((Rectangle) shape).setHeight(rect.getHeight());
-				shape.setColor(rect.getColor());
-				((Rectangle) shape).setFillColor(rect.getFillColor());
-			}
-		}
+	        if (circle != null) 
+	        {
+	            ((Circle) shape).setCenter(circle.getCenter());
+	            try {
+	                ((Circle) shape).setRadius(circle.getRadius());
+	            } catch (Exception e1) {
+	                e1.printStackTrace();
+	            }
+	            shape.setColor(circle.getColor());
+	            ((Circle) shape).setFillColor(circle.getFillColor());
+	        }
+	    }
 
-		// prvo donut jer je takodje krug
-		else if (shape instanceof Donut) {
-			DlgDonut dlgDonut = new DlgDonut();
-			dlgDonut.setDonut((Donut) shape);
-			dlgDonut.setVisible(true);
-			Donut donut = dlgDonut.getDonut();
-
-			if (donut != null) {
-				((Donut) shape).setCenter(donut.getCenter());
-				try {
-					((Donut) shape).setRadius(donut.getRadius());
-				} catch (Exception e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
-				}
-				((Donut) shape).setInnerRadius(donut.getInnerRadius());
-				shape.setColor(donut.getColor());
-				((Donut) shape).setFillColor(donut.getFillColor());
-			}
-		}
-
-		else if (shape instanceof Circle) {
-			DlgCircle dlgCircle = new DlgCircle();
-			dlgCircle.setCircle((Circle) shape);
-			dlgCircle.setVisible(true);
-			Circle circle = dlgCircle.getCircle();
-
-			if (circle != null) {
-				((Circle) shape).setCenter(circle.getCenter());
-
-				try {
-					((Circle) shape).setRadius(circle.getRadius());
-				} catch (Exception e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
-				}
-				// shape.moveTo(dlgCircle.getCircle().getCenter().getX(),
-				// dlgCircle.getCircle().getCenter().getY());
-				shape.setColor(circle.getColor());
-				((Circle) shape).setFillColor(circle.getFillColor());
-			}
-		}
-
-		frame.getView().repaint();
+	    frame.getView().repaint();
 	}
 
 }

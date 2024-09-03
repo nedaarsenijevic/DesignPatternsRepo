@@ -3,6 +3,7 @@ package mvc;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -14,6 +15,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
 import drawing.DlgCircle;
@@ -45,7 +47,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class DrawingFrame extends JFrame {
-
+	
 	private DrawingController controller;
 	private DrawingView view = new DrawingView();
 	JPanel contentPane;
@@ -161,7 +163,7 @@ public class DrawingFrame extends JFrame {
 				controller.modify();
 			}
 		});
-		buttonPanel.add(btnModify);
+		//buttonPanel.add(btnModify); ??????
 
 
 		view.addMouseListener(new MouseAdapter() {
@@ -250,11 +252,6 @@ public class DrawingFrame extends JFrame {
 
 	public void setTglbtnDonut(JToggleButton tglbtnDonut) {
 		this.tglbtnDonut = tglbtnDonut;
-	}
-	
-	
-	
-	
-	
-	
+	}	
 }
+

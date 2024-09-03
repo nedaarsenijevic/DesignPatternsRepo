@@ -28,19 +28,22 @@ public class DrawingView extends JPanel {
 			it.next().draw(g);
 		}
 	}
-	
-	public int getSelected() {
-	    for (int i = shapes.size() - 1; i >= 0; i--) {
-	        if (shapes.get(i).isSelected()) {
-	            return i;
-	        }
+
+	public int getSelected() 
+	{
+		for (int i = model.getShapes().size() - 1; i >= 0; i--) 
+		{
+	            if (model.getShapes().get(i).isSelected()) 
+	            {
+	                return i;
+	            }
 	    }
-	    return -1;
+	        return -1;
+	 }
+	
+	public Shape getShape(int index) 
+	{
+		return model.getShapes().get(index);
 	}
-
-	public Shape getShape(int index) {
-	    return shapes.get(index);
-	}
-
 
 }
