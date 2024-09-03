@@ -14,4 +14,13 @@ public class DrawingModel {
 	public void remove(Shape p) {
 		shapes.remove(p);
 	}
+
+	public ArrayList<Shape> getShapes() {
+		return shapes;
+	}
+
+	public void setShapes(ArrayList<Shape> shapes) {
+		this.shapes = shapes;
+	}
+	
 }

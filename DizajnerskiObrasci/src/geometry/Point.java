@@ -97,11 +97,10 @@ public class Point extends Shape {
 	}
 	
 	public String toString() {
-		return "(" + x + "," + y + ")";	}
+		return "Point (" + x + "," + y + ")";	}
 	
 	@Override
 	public void draw(Graphics g) {
-		// TODO Auto-generated method stub
 		g.setColor(this.color);
 		g.drawLine(x-2, y, x+2, y); //horizontalna linija
 		g.drawLine(x, y-2, x, y+2); //vertikalna linija
@@ -132,5 +131,7 @@ public class Point extends Shape {
 		}
 		return 0;
 	}
+	
+	
 }
 

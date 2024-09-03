@@ -8,7 +8,7 @@ public class Application {
 
 		DrawingModel model = new DrawingModel();
 		DrawingFrame frame = new DrawingFrame();
-		frame.getView().setModel();
+		frame.getView().setModel(model);
 		DrawingController controller = new DrawingController(model, frame);
 		frame.setController(controller);
 		//frame.setExtendedState(JFrame.MAXIMIZED_BOTH);

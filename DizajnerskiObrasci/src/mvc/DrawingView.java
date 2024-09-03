@@ -1,6 +1,12 @@
 package mvc;
 
+import java.awt.Color;
+import java.awt.Graphics;
+import java.util.Iterator;
+
 import javax.swing.JPanel;
+
+import geometry.Shape;
 
 public class DrawingView extends JPanel {
 
@@ -9,8 +15,32 @@ public class DrawingView extends JPanel {
 	public DrawingView() {
 	}
 
-	public void setModel() {
+	public void setModel(DrawingModel model) {
 		this.model = model;
 	}
+
+	public void paint(Graphics g) {
+		g.setColor(Color.WHITE);
+		g.fillRect(0, 0, getWidth(), getHeight());
+		// super.paint(g);
+		Iterator<Shape> it = model.getShapes().iterator();
+		while (it.hasNext()) {
+			it.next().draw(g);
+		}
+	}
+	
+	public int getSelected() {
+	    for (int i = shapes.size() - 1; i >= 0; i--) {
+	        if (shapes.get(i).isSelected()) {
+	            return i;
+	        }
+	    }
+	    return -1;
+	}
+
+	public Shape getShape(int index) {
+	    return shapes.get(index);
+	}
+
 
 }
