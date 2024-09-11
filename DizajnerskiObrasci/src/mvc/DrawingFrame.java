@@ -1,5 +1,6 @@
 package mvc;
 
+import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
@@ -23,7 +24,6 @@ import drawing.DlgDonut;
 import drawing.DlgLine;
 import drawing.DlgPoint;
 import drawing.DlgRectangle;
-import drawing.PnlDrawing;
 import geometry.Circle;
 import geometry.Donut;
 import geometry.Line;
@@ -45,6 +45,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.SystemColor;
 
 public class DrawingFrame extends JFrame {
 	
@@ -53,7 +54,7 @@ public class DrawingFrame extends JFrame {
 	JPanel contentPane;
 	ButtonGroup btngroupShape = new ButtonGroup();
 	Color edgeColor = Color.black;
-	Color fillColor = Color.white;
+	Color fillColor = Color.black;
 	private JToggleButton tglbtnSelect;
 	private Point startPoint = null;
 	private JToggleButton tglbtnPoint;
@@ -61,110 +62,116 @@ public class DrawingFrame extends JFrame {
 	private JToggleButton tglbtnRectangle;
 	private JToggleButton tglbtnCircle;
 	private JToggleButton tglbtnDonut;
+	private JToggleButton tglbtnHexagon;
 
 	public DrawingFrame() {
-		setBackground(Color.PINK);
+		setBackground(Color.LIGHT_GRAY);
 		setTitle("IT33-2021-NEDA-ARSENIJEVIC");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 550);
 		contentPane = new JPanel();
-		contentPane.setForeground(new Color(255, 192, 203));
+		contentPane.setForeground(Color.BLACK);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-
-//		pnlDrawing.setBackground(Color.WHITE);
 		contentPane.add(view, BorderLayout.CENTER);
 
+		// LEFT BUTTONS PANNEL
 		JPanel tlgbButtonPanel = new JPanel();
-		tlgbButtonPanel.setBackground(new Color(255, 192, 203));
-		contentPane.add(tlgbButtonPanel, BorderLayout.NORTH);
-		tlgbButtonPanel.setLayout(new GridLayout(0, 6, 0, 0));
+		tlgbButtonPanel.setBackground(new Color(230, 230, 250));
+		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
+		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
+		
+		//POINT BUTTON
+		tglbtnPoint = new JToggleButton("Point");
+		tglbtnPoint.setBackground(SystemColor.inactiveCaption);
+		tglbtnPoint.setForeground(new Color(0, 0, 0));
+		tglbtnPoint.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnPoint.setSelected(true);
+		tlgbButtonPanel.add(tglbtnPoint);
+		btngroupShape.add(tglbtnPoint);
+		
+		//LINE BUTTON
+		tglbtnLine = new JToggleButton("Line");
+		tglbtnLine.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnLine.setForeground(new Color(0, 0, 0));
+		tglbtnLine.setBackground(new Color(224, 255, 255));
+		tlgbButtonPanel.add(tglbtnLine);
+		btngroupShape.add(tglbtnLine);
+	
+		//RECTANGLE BUTTON
+		tglbtnRectangle = new JToggleButton("Rectangle");
+		tglbtnRectangle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnRectangle.setForeground(new Color(0, 0, 0));
+		tglbtnRectangle.setBackground(SystemColor.activeCaption);	
+		tlgbButtonPanel.add(tglbtnRectangle);
+		btngroupShape.add(tglbtnRectangle);
+	
+		//CIRCLE BUTTON
+		tglbtnCircle = new JToggleButton("Circle");
+		tglbtnCircle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnCircle.setForeground(new Color(0, 0, 0));
+		tglbtnCircle.setBackground(SystemColor.activeCaption);
+		tlgbButtonPanel.add(tglbtnCircle);
+		btngroupShape.add(tglbtnCircle);
+	
+		//DONUT BUTTON
+		tglbtnDonut = new JToggleButton("Donut");
+		tglbtnDonut.setForeground(new Color(0, 0, 0));
+		tglbtnDonut.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnDonut.setBackground(SystemColor.activeCaption);
+		tlgbButtonPanel.add(tglbtnDonut);
+		btngroupShape.add(tglbtnDonut);
+		
+		//HEXAGON BUTTON
+		tglbtnHexagon = new JToggleButton("Hexagon");
+		tglbtnHexagon.setForeground(new Color(0,0,0));
+		tglbtnHexagon.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnHexagon.setBackground(SystemColor.activeCaption);
+		tlgbButtonPanel.add(tglbtnHexagon);
+		btngroupShape.add(tglbtnHexagon);
+				
+////////////////////////////////////////////////////////////////////////////
+		
+		// RIGHT BUTTONS PANNEL
+		JPanel buttonPanel = new JPanel();
+		buttonPanel.setBackground(new Color(255, 223, 255));
+		contentPane.add(buttonPanel, BorderLayout.EAST);
+		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
 
 		//SELECT BUTTON
 		tglbtnSelect = new JToggleButton("Select");
-		tglbtnSelect.setForeground(new Color(255, 20, 147));
-		tglbtnSelect.setBackground(new Color(192, 192, 192));
-		tglbtnSelect.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/click.png")));
-		tlgbButtonPanel.add(tglbtnSelect);
+		tglbtnSelect.setForeground(Color.DARK_GRAY);
+		tglbtnSelect.setBackground(new Color(176, 196, 222));
+		tglbtnSelect.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		buttonPanel.add(tglbtnSelect);
 		btngroupShape.add(tglbtnSelect);
-//--------------------------------------------------------------------------------------------
-		//POINT BUTTON
-		tglbtnPoint = new JToggleButton("Point");
-		tglbtnPoint.setBackground(new Color(250, 235, 215));
-		tglbtnPoint.setForeground(new Color(255, 20, 147));
-		tglbtnPoint.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		// tglbtnPoint.setIcon(new
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/full-stop.png")));
-		tglbtnPoint.setSelected(true);
-		tglbtnPoint.setHorizontalAlignment(SwingConstants.LEFT);
-		tlgbButtonPanel.add(tglbtnPoint);
-		btngroupShape.add(tglbtnPoint);
-//--------------------------------------------------------------------------------------
-		//LINE BUTTON
-		tglbtnLine = new JToggleButton("Line");
-		tglbtnLine.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		tglbtnLine.setForeground(new Color(255, 20, 147));
-		// tglbtnLine.setIcon(new
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/minus.png")));
-		tlgbButtonPanel.add(tglbtnLine);
-		btngroupShape.add(tglbtnLine);
-//---------------------------------------------------------------------------------------
-		//RECTANGLE BUTTON
-		tglbtnRectangle = new JToggleButton("Rectangle");
-		tglbtnRectangle.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		tglbtnRectangle.setForeground(new Color(255, 20, 147));
-		// tglbtnRectangle.setIcon(new
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/rectangle.png")));
-		tlgbButtonPanel.add(tglbtnRectangle);
-		btngroupShape.add(tglbtnRectangle);
-//----------------------------------------------------------------------------------------
-		//CIRCLE BUTTON
-		tglbtnCircle = new JToggleButton("Circle");
-		tglbtnCircle.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		tglbtnCircle.setForeground(new Color(255, 20, 147));
-		// tglbtnCircle.setIcon(new
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/full-moon.png")));
-		tlgbButtonPanel.add(tglbtnCircle);
-		btngroupShape.add(tglbtnCircle);
-//---------------------------------------------------------------------------------------
-		//DONUT BUTTON
-		tglbtnDonut = new JToggleButton("Donut");
-		tglbtnDonut.setForeground(new Color(255, 20, 147));
-		tglbtnDonut.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		// ImageIcon(PaintDrawingApp.class.getResource("/icons/donut.png")));
-		tlgbButtonPanel.add(tglbtnDonut);
-		btngroupShape.add(tglbtnDonut); // ubacen oblik u grupu
-//--------------------------------------------------------------------------------------
-		//DELETE BUTTON
-		JPanel buttonPanel = new JPanel();
-		contentPane.add(buttonPanel, BorderLayout.EAST);
-		buttonPanel.setLayout(new GridLayout(0, 1, 0, 0));
 
+		//DELETE BUTTON
 		JButton btnDelete = new JButton("Delete");
-		btnDelete.setForeground(new Color(255, 20, 147));
-		btnDelete.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
+		btnDelete.setForeground(Color.DARK_GRAY);
+		btnDelete.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnDelete.setBackground(Color.WHITE);
 		buttonPanel.add(btnDelete);
-		
+
 		btnDelete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controller.delete(e);
 			}
 		});
-//--------------------------------------------------------------------------------------
+
 		//MODIFY BUTTON
 		JButton btnModify = new JButton("Modify");
-		btnModify.setFont(new Font("Franklin Gothic Demi Cond", Font.PLAIN, 16));
-		btnModify.setForeground(new Color(255, 20, 147));
+		btnModify.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnModify.setForeground(Color.DARK_GRAY);
+		btnModify.setBackground(Color.WHITE);
 		btnModify.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controller.modify();
 			}
 		});
-		//buttonPanel.add(btnModify); ??????
-
+		buttonPanel.add(btnModify);
 
 		view.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
@@ -179,7 +186,6 @@ public class DrawingFrame extends JFrame {
 
 	public void setController(DrawingController controller) {
 		this.controller = controller;
-
 	}
 
 	public Color getEdgeColor() {
@@ -252,6 +258,15 @@ public class DrawingFrame extends JFrame {
 
 	public void setTglbtnDonut(JToggleButton tglbtnDonut) {
 		this.tglbtnDonut = tglbtnDonut;
-	}	
-}
+	}
 
+	public JToggleButton getTglbtnHexagon() {
+		return tglbtnHexagon;
+	}
+
+	public void setTglbtnHexagon(JToggleButton tglbtnHexagon) {
+		this.tglbtnHexagon = tglbtnHexagon;
+	}
+	
+	
+}

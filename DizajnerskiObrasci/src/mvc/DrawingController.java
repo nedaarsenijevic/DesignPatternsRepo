@@ -25,7 +25,7 @@ public class DrawingController {
 	DrawingModel model;
 	DrawingFrame frame;
 	Shape selectedShape;
-	ArrayList<Shape> selectedShapes;
+	ArrayList<Shape> selectedShapes = new ArrayList<>();
 
 	private Point startPoint;
 	private Color edgeColor;
@@ -40,24 +40,45 @@ public class DrawingController {
 		if (!model.getShapes().isEmpty()) {
 			if (JOptionPane.showConfirmDialog(null, "Do you really want to delete selected object?", "Yes",
 					JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == 0) {
-				model.remove(selectedShape);
+				model.getShapes().removeAll(selectedShapes);
+				selectedShapes.clear();
+				frame.repaint();
+			}
+			else 
+			{
+				JOptionPane.showMessageDialog(null, "No Shapes selected", "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
 
 	public void mouseClicked(MouseEvent e) {
-
-		Point clickPosition = new Point(e.getX(), e.getY());
-
-		// pnlDrawing.deselectAll();
-		setSelectedShape(null);
-		setSelectedShapes(null);
-
-		if (frame.getTglbtnSelect().isSelected()) {
-			select(clickPosition);
-			return;
-		}
 		
+		Point clickPosition = new Point(e.getX(),e.getY());
+		
+	    if (frame.getTglbtnSelect().isSelected()) {
+	        Iterator<Shape> it = model.getShapes().iterator();
+	        while (it.hasNext()) {
+	            Shape newShape = it.next();
+	            if (newShape.contains(e.getX(), e.getY())) 
+	            {
+	                if (selectedShapes.contains(newShape)) 
+	                {
+	                    selectedShapes.remove(newShape);
+	                    newShape.setSelected(false);
+	                } 
+	                else 
+	                {
+	                    selectedShapes.add(newShape);
+	                    newShape.setSelected(true);
+	                }
+
+	                System.out.println("Selected shapes are: " + selectedShapes.size());
+	            }
+	        }
+	    }
+
+	   
+	 		
 		if (frame.getTglbtnCircle().isSelected()) {
 			DlgCircle dlgCircle = new DlgCircle();
 			dlgCircle.setPoint(clickPosition);
@@ -75,6 +96,7 @@ public class DrawingController {
 			DlgDonut dlgDonut = new DlgDonut();
 			dlgDonut.setPoint(clickPosition);
 			dlgDonut.setColors(edgeColor, fillColor);
+			
 			dlgDonut.setVisible(true);
 
 			if (dlgDonut.getDonut() != null) {
@@ -84,6 +106,8 @@ public class DrawingController {
 			}
 			return;
 		}
+		
+		
 
 		if (frame.getTglbtnRectangle().isSelected()) {
 			DlgRectangle dlgRectangle = new DlgRectangle();
@@ -93,6 +117,20 @@ public class DrawingController {
 
 			if (dlgRectangle.getRectangle() != null) {
 				model.add(dlgRectangle.getRectangle());
+				frame.getView().repaint();
+				// pnlDrawing.addShape(dlgRectangle.getRectangle());
+			}
+			return;
+		}
+		
+		if (frame.getTglbtnHexagon().isSelected()) {
+			DlgHexagon dlgHexagon = new DlgHexagon();
+			dlgHexagon.setPoint(clickPosition);
+			dlgHexagon.setColors(edgeColor, fillColor);
+			dlgHexagon.setVisible(true);
+
+			if (dlgHexagon.getHexagon() != null) {
+				model.add(dlgHexagon.getHexagon());
 				frame.getView().repaint();
 				// pnlDrawing.addShape(dlgRectangle.getRectangle());
 			}
@@ -113,51 +151,36 @@ public class DrawingController {
 		}
 
 		if (frame.getTglbtnLine().isSelected()) {
-			if (frame.getStartPoint() == null) {
-				startPoint = clickPosition;
-			} else {
+			if (startPoint != null) {
 				DlgLine dlgLine = new DlgLine();
 				dlgLine.setLine(startPoint, clickPosition);
-				dlgLine.setColor(frame.getEdgeColor());
+				dlgLine.setColor(edgeColor);
 				dlgLine.setVisible(true);
 
 				if (dlgLine.getLine() != null) {
 					model.add(dlgLine.getLine());
-					//frame.getView().repaint();
+					frame.repaint();
 				}
-
 				startPoint = null;
+				return;
+			} else {
+				startPoint = clickPosition;
+				return;
 			}
-
-			return;
 		}
+		if(selectedShape != null)
+			selectedShape.setSelected(true);
 		frame.repaint();
 	}
 
-	private void select(Point c) {
+	private void select(Point e) {
 		Iterator<Shape> it = model.getShapes().iterator();
-		Shape temp;
 		while (it.hasNext()) {
-			if (it.next().contains(c.getX(), c.getY())) {
+//			shape = it.next();
+			if(it.next().contains(e.getX(), e.getY())) {
 				selectedShape = it.next();
 			}
 		}
-	}
-
-	public Shape getSelectedShape() {
-		return selectedShape;
-	}
-
-	public void setSelectedShape(Shape selectedShape) {
-		this.selectedShape = selectedShape;
-	}
-
-	public ArrayList<Shape> getSelectedShapes() {
-		return selectedShapes;
-	}
-
-	public void setSelectedShapes(ArrayList<Shape> selectedShapes) {
-		this.selectedShapes = selectedShapes;
 	}
 
 	public void modify() {
@@ -248,5 +271,24 @@ public class DrawingController {
 
 	    frame.getView().repaint();
 	}
+	
+	public Shape getSelectedShape() {
+		return selectedShape;
+	}
 
+	public void setSelectedShape(Shape selectedShape) {
+		this.selectedShape = selectedShape;
+	}
+
+	public ArrayList<Shape> getSelectedShapes() {
+		return selectedShapes;
+	}
+
+	public void setSelectedShapes(ArrayList<Shape> selectedShapes) {
+		this.selectedShapes = selectedShapes;
+	}
+	
+	
+
+	
 }

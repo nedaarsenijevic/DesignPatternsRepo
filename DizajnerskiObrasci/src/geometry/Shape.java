@@ -14,7 +14,6 @@ public abstract class Shape implements Moveable, Comparable { //moramo oznaciti 
 	//Isto tako i za konstruktore
 	
 	public Shape() {
-
 	}
 
 	public Shape(boolean selected) {

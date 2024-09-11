@@ -40,13 +40,13 @@ public class Rectangle extends ShapeSurface {
 		this.selected = selected;
 	}
 	
+//	public boolean contains(int x, int y) {
+//		return (upperLeft.getX() <x && upperLeft.getX() + width > x && 
+//		 upperLeft.getY() > y ); }
+//	
 	public boolean contains(int x, int y) {
-		return (upperLeft.getX() <x && upperLeft.getX() + width > x && 
-		 upperLeft.getY() > y ); }
-	
-	//public boolean contains(int x, int y) {
-		//return x >= upperLeftPoint.getX() && x <= this.upperLeftPoint.getX() + width && y >= upperLeftPoint.getY()
-			//	&& y <= getUpperLeftPoint().getY() + height; }
+		return x >= upperLeft.getX() && x <= this.upperLeft.getX() + width && y >= upperLeft.getY()
+				&& y <= getUpperLeft().getY() + height; }
 	
 	public boolean contains(Point clickPoint) {
 		return clickPoint.getX() >= upperLeft.getX() && clickPoint.getX() <= this.upperLeft.getX() + width
