@@ -63,6 +63,8 @@ public class DrawingFrame extends JFrame {
 	private JToggleButton tglbtnCircle;
 	private JToggleButton tglbtnDonut;
 	private JToggleButton tglbtnHexagon;
+	private JToggleButton tglbtnFillColor;
+	private JToggleButton tglbtnEdgeColor;
 
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -131,7 +133,10 @@ public class DrawingFrame extends JFrame {
 		tglbtnHexagon.setBackground(SystemColor.activeCaption);
 		tlgbButtonPanel.add(tglbtnHexagon);
 		btngroupShape.add(tglbtnHexagon);
-				
+		
+
+		
+						
 ////////////////////////////////////////////////////////////////////////////
 		
 		// RIGHT BUTTONS PANNEL

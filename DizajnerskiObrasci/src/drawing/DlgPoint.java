@@ -58,7 +58,7 @@ public class DlgPoint extends JDialog {
 		setModal(true);
 		setBounds(100, 100, 330, 225);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(new Color(250, 235, 215));
+		contentPanel.setBackground(Color.WHITE);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.NORTH);
 		GridBagLayout gbl_contentPanel = new GridBagLayout();
@@ -140,8 +140,8 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			JButton btnColor = new JButton("Color");
-			btnColor.setBackground(Color.CYAN);
-			btnColor.setForeground(Color.BLUE);
+			btnColor.setBackground(Color.LIGHT_GRAY);
+			btnColor.setForeground(Color.BLACK);
 			btnColor.setFont(new Font("Bookman Old Style", Font.PLAIN, 14));
 			btnColor.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -160,7 +160,7 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			JPanel buttonPane = new JPanel();
-			buttonPane.setBackground(new Color(255, 228, 225));
+			buttonPane.setBackground(Color.WHITE);
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{

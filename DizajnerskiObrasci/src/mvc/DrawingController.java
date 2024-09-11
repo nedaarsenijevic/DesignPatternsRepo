@@ -53,29 +53,38 @@ public class DrawingController {
 
 	public void mouseClicked(MouseEvent e) {
 		
-		Point clickPosition = new Point(e.getX(),e.getY());
-		
-	    if (frame.getTglbtnSelect().isSelected()) {
-	        Iterator<Shape> it = model.getShapes().iterator();
-	        while (it.hasNext()) {
-	            Shape newShape = it.next();
-	            if (newShape.contains(e.getX(), e.getY())) 
-	            {
-	                if (selectedShapes.contains(newShape)) 
-	                {
-	                    selectedShapes.remove(newShape);
-	                    newShape.setSelected(false);
-	                } 
-	                else 
-	                {
-	                    selectedShapes.add(newShape);
-	                    newShape.setSelected(true);
-	                }
+		Point clickPosition = new Point(e.getX(), e.getY());
 
-	                System.out.println("Selected shapes are: " + selectedShapes.size());
-	            }
-	        }
-	    }
+		if (frame.getTglbtnSelect().isSelected()) {
+		    boolean shapeSelected = false; // flag da proverimo da li je neki oblik selektovan
+
+		    Iterator<Shape> it = model.getShapes().iterator();
+		    while (it.hasNext()) {
+		        Shape newShape = it.next();
+		        if (newShape.contains(e.getX(), e.getY())) {
+		            shapeSelected = true; // ako je klik unutar nekog oblika, postavi flag na true
+
+		            if (selectedShapes.contains(newShape)) {
+		                selectedShapes.remove(newShape);
+		                newShape.setSelected(false);
+		            } else {
+		                selectedShapes.add(newShape);
+		                newShape.setSelected(true);
+		            }
+
+		            System.out.println("Selected shapes are: " + selectedShapes.size());
+		        }
+		    }
+
+		    // Ako nijedan oblik nije selektovan (kliknuto je na prazan prostor), deselektuj sve
+		    if (!shapeSelected) {
+		        for (Shape shape : model.getShapes()) {
+		            shape.setSelected(false); // deselectuj oblik
+		        }
+		        selectedShapes.clear(); // očisti listu selektovanih oblika
+		        System.out.println("All shapes deselected.");
+		    }
+		}
 
 	   
 	 		
@@ -123,19 +132,19 @@ public class DrawingController {
 			return;
 		}
 		
-		if (frame.getTglbtnHexagon().isSelected()) {
-			DlgHexagon dlgHexagon = new DlgHexagon();
-			dlgHexagon.setPoint(clickPosition);
-			dlgHexagon.setColors(edgeColor, fillColor);
-			dlgHexagon.setVisible(true);
-
-			if (dlgHexagon.getHexagon() != null) {
-				model.add(dlgHexagon.getHexagon());
-				frame.getView().repaint();
-				// pnlDrawing.addShape(dlgRectangle.getRectangle());
-			}
-			return;
-		}
+//		if (frame.getTglbtnHexagon().isSelected()) {
+//			DlgHexagon dlgHexagon = new DlgHexagon();
+//			dlgHexagon.setPoint(clickPosition);
+//			dlgHexagon.setColors(edgeColor, fillColor);
+//			dlgHexagon.setVisible(true);
+//
+//			if (dlgHexagon.getHexagon() != null) {
+//				model.add(dlgHexagon.getHexagon());
+//				frame.getView().repaint();
+//				// pnlDrawing.addShape(dlgRectangle.getRectangle());
+//			}
+//			return;
+//		}
 
 		if (frame.getTglbtnPoint().isSelected()) {
 			DlgPoint dlgPoint = new DlgPoint();
