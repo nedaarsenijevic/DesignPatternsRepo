@@ -47,6 +47,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.SystemColor;
+import java.awt.Component;
 
 public class DrawingFrame extends JFrame {
 	
@@ -85,19 +86,22 @@ public class DrawingFrame extends JFrame {
 
 		// LEFT BUTTONS PANNEL
 		JPanel tlgbButtonPanel = new JPanel();
-		tlgbButtonPanel.setBackground(new Color(230, 230, 250));
+		tlgbButtonPanel.setBackground(new Color(255,223,255));
 		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
 		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
 		
 		JLabel lblShapesSection = new JLabel("SHAPES");
-		lblShapesSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
+		
+		lblShapesSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-shapes-64.png"));
+		lblShapesSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 18));
 		lblShapesSection.setForeground(new Color(0, 0, 0));
 		lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
 		tlgbButtonPanel.add(lblShapesSection);
 		
 		//POINT BUTTON
 		tglbtnPoint = new JToggleButton("Point");
-		tglbtnPoint.setBackground(SystemColor.inactiveCaption);
+		tglbtnPoint.setSelectedIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-point-30.png"));
+		tglbtnPoint.setBackground(new Color(255, 223, 255));
 		tglbtnPoint.setForeground(new Color(0, 0, 0));
 		tglbtnPoint.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tglbtnPoint.setSelected(true);
@@ -114,6 +118,7 @@ public class DrawingFrame extends JFrame {
 	
 		//RECTANGLE BUTTON
 		tglbtnRectangle = new JToggleButton("Rectangle");
+		tglbtnRectangle.setIcon(null);
 		tglbtnRectangle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tglbtnRectangle.setForeground(new Color(0, 0, 0));
 		tglbtnRectangle.setBackground(SystemColor.activeCaption);	
@@ -130,6 +135,7 @@ public class DrawingFrame extends JFrame {
 	
 		//DONUT BUTTON
 		tglbtnDonut = new JToggleButton("Donut");
+		tglbtnDonut.setIcon(null);
 		tglbtnDonut.setForeground(new Color(0, 0, 0));
 		tglbtnDonut.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tglbtnDonut.setBackground(SystemColor.activeCaption);
@@ -149,7 +155,8 @@ public class DrawingFrame extends JFrame {
 		
 		// COLOR PANNEL
 		JLabel lblColorsSection = new JLabel("COLORS");
-		lblColorsSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
+		lblColorsSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colors.png"));
+		lblColorsSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 18));
 		lblColorsSection.setForeground(new Color(0, 0, 0));
 		lblColorsSection.setHorizontalAlignment(SwingConstants.CENTER);
 		tlgbButtonPanel.add(lblColorsSection);
@@ -194,6 +201,7 @@ public class DrawingFrame extends JFrame {
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
 		
 		lblShapesSection_1 = new JLabel("COMMANDS");
+		lblShapesSection_1.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\func.png"));
 		lblShapesSection_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblShapesSection_1.setForeground(Color.BLACK);
 		lblShapesSection_1.setFont(new Font("Segoe UI", Font.BOLD, 14));
