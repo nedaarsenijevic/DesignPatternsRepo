@@ -77,7 +77,7 @@ public class Circle extends ShapeSurface {
 	
 	public void setRadius(int radius) throws Exception {
 		if (radius < 0) 
-			throw new Exception("Radius ne moze biti manji od 0!");
+			throw new Exception("Radius cannot be less than 0!");
 		
 		this.radius = radius;
 	}
