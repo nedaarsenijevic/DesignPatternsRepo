@@ -2,6 +2,7 @@ package mvc;
 
 import java.util.ArrayList;
 import geometry.*;
+import hexagon.Hexagon;
 
 public class DrawingModel {
 
@@ -21,6 +22,5 @@ public class DrawingModel {
 
 	public void setShapes(ArrayList<Shape> shapes) {
 		this.shapes = shapes;
-	}
-	
+	}	
 }

@@ -6,6 +6,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -65,6 +66,9 @@ public class DrawingFrame extends JFrame {
 	private JToggleButton tglbtnHexagon;
 	private JToggleButton tglbtnFillColor;
 	private JToggleButton tglbtnEdgeColor;
+	private JLabel lblNewLabel;
+	private JLabel lblNewLabel_1;
+	private JLabel lblShapesSection_1;
 
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -84,6 +88,12 @@ public class DrawingFrame extends JFrame {
 		tlgbButtonPanel.setBackground(new Color(230, 230, 250));
 		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
 		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
+		
+		JLabel lblShapesSection = new JLabel("SHAPES");
+		lblShapesSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
+		lblShapesSection.setForeground(new Color(0, 0, 0));
+		lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
+		tlgbButtonPanel.add(lblShapesSection);
 		
 		//POINT BUTTON
 		tglbtnPoint = new JToggleButton("Point");
@@ -134,6 +144,44 @@ public class DrawingFrame extends JFrame {
 		tlgbButtonPanel.add(tglbtnHexagon);
 		btngroupShape.add(tglbtnHexagon);
 		
+		lblNewLabel_1 = new JLabel("");
+		tlgbButtonPanel.add(lblNewLabel_1);
+		
+		// COLOR PANNEL
+		JLabel lblColorsSection = new JLabel("COLORS");
+		lblColorsSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
+		lblColorsSection.setForeground(new Color(0, 0, 0));
+		lblColorsSection.setHorizontalAlignment(SwingConstants.CENTER);
+		tlgbButtonPanel.add(lblColorsSection);
+
+		// EDGE COLOR BUTTON
+		JButton btnEdgeColor = new JButton("Edge Color");
+		btnEdgeColor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnEdgeColor.setBackground(SystemColor.control);
+		btnEdgeColor.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        Color chosenEdgeColor = JColorChooser.showDialog(null, "Choose Edge Color", edgeColor);
+		        if (chosenEdgeColor != null) {
+		            edgeColor = chosenEdgeColor;
+		        }
+		    }
+		});
+		tlgbButtonPanel.add(btnEdgeColor);
+
+		// FILL COLOR BUTTON
+		JButton btnFillColor = new JButton("Fill Color");
+		btnFillColor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnFillColor.setBackground(SystemColor.control);
+		btnFillColor.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        Color chosenFillColor = JColorChooser.showDialog(null, "Choose Fill Color", fillColor);
+		        if (chosenFillColor != null) {
+		            fillColor = chosenFillColor;
+		        }
+		    }
+		});
+		tlgbButtonPanel.add(btnFillColor);
+		
 
 		
 						
@@ -144,6 +192,13 @@ public class DrawingFrame extends JFrame {
 		buttonPanel.setBackground(new Color(255, 223, 255));
 		contentPane.add(buttonPanel, BorderLayout.EAST);
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
+		
+		lblShapesSection_1 = new JLabel("COMMANDS");
+		lblShapesSection_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblShapesSection_1.setForeground(Color.BLACK);
+		lblShapesSection_1.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		buttonPanel.add(lblShapesSection_1);
+		
 
 		//SELECT BUTTON
 		tglbtnSelect = new JToggleButton("Select");
