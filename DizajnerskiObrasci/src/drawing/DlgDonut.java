@@ -24,6 +24,7 @@ import java.awt.Insets;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
 
 public class DlgDonut extends JDialog {
 
@@ -58,7 +59,7 @@ public class DlgDonut extends JDialog {
 		setTitle("Donut");
 		setBounds(100, 100, 450, 300);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(new Color(255, 250, 205));
+		contentPanel.setBackground(new Color(245, 255, 250));
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		GridBagLayout gbl_contentPanel = new GridBagLayout();
@@ -69,8 +70,9 @@ public class DlgDonut extends JDialog {
 		contentPanel.setLayout(gbl_contentPanel);
 		{
 			JLabel lblDialogName = new JLabel("DONUT");
-			lblDialogName.setForeground(new Color(255, 0, 255));
-			lblDialogName.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 24));
+			lblDialogName.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\donut64.png"));
+			lblDialogName.setForeground(Color.DARK_GRAY);
+			lblDialogName.setFont(new Font("Calibri", Font.BOLD, 24));
 			GridBagConstraints gbc_lblDialogName = new GridBagConstraints();
 			gbc_lblDialogName.gridwidth = 3;
 			gbc_lblDialogName.insets = new Insets(0, 0, 5, 0);
@@ -89,8 +91,8 @@ public class DlgDonut extends JDialog {
 		}
 		{
 			JLabel lblXcoord = new JLabel("Choose X coordinate center :");
-			lblXcoord.setForeground(new Color(255, 0, 255));
-			lblXcoord.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 16));
+			lblXcoord.setForeground(Color.DARK_GRAY);
+			lblXcoord.setFont(new Font("Calibri", Font.BOLD, 16));
 			GridBagConstraints gbc_lblXcoord = new GridBagConstraints();
 			gbc_lblXcoord.insets = new Insets(0, 0, 5, 5);
 			gbc_lblXcoord.anchor = GridBagConstraints.WEST;
@@ -113,8 +115,8 @@ public class DlgDonut extends JDialog {
 		}
 		{
 			JLabel lblYcoord = new JLabel("Choose Y coordinate center :");
-			lblYcoord.setForeground(Color.MAGENTA);
-			lblYcoord.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 16));
+			lblYcoord.setForeground(Color.DARK_GRAY);
+			lblYcoord.setFont(new Font("Calibri", Font.BOLD, 16));
 			GridBagConstraints gbc_lblYcoord = new GridBagConstraints();
 			gbc_lblYcoord.insets = new Insets(0, 0, 5, 5);
 			gbc_lblYcoord.anchor = GridBagConstraints.WEST;
@@ -136,8 +138,8 @@ public class DlgDonut extends JDialog {
 		}
 		{
 			JLabel lblOuterRadius = new JLabel("Set outer radius :");
-			lblOuterRadius.setForeground(Color.MAGENTA);
-			lblOuterRadius.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 16));
+			lblOuterRadius.setForeground(Color.DARK_GRAY);
+			lblOuterRadius.setFont(new Font("Calibri", Font.BOLD, 16));
 			GridBagConstraints gbc_lblOuterRadius = new GridBagConstraints();
 			gbc_lblOuterRadius.anchor = GridBagConstraints.EAST;
 			gbc_lblOuterRadius.insets = new Insets(0, 0, 5, 5);
@@ -159,8 +161,8 @@ public class DlgDonut extends JDialog {
 		}
 		{
 			JLabel lblInnerRadius = new JLabel("Set inner radius :");
-			lblInnerRadius.setForeground(Color.MAGENTA);
-			lblInnerRadius.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 16));
+			lblInnerRadius.setForeground(Color.DARK_GRAY);
+			lblInnerRadius.setFont(new Font("Calibri", Font.BOLD, 16));
 			GridBagConstraints gbc_lblInnerRadius = new GridBagConstraints();
 			gbc_lblInnerRadius.anchor = GridBagConstraints.EAST;
 			gbc_lblInnerRadius.insets = new Insets(0, 0, 5, 5);
@@ -184,9 +186,10 @@ public class DlgDonut extends JDialog {
 					textFieldInnerRadius.setColumns(10);
 				}
 				JButton btnEdgeColor = new JButton("Edge color");
-				btnEdgeColor.setBackground(new Color(199, 21, 133));
+				btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+				btnEdgeColor.setBackground(new Color(240, 240, 240));
 				btnEdgeColor.setForeground(Color.DARK_GRAY);
-				btnEdgeColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 13));
+				btnEdgeColor.setFont(new Font("Tahoma", Font.BOLD, 13));
 				btnEdgeColor.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 
@@ -198,9 +201,10 @@ public class DlgDonut extends JDialog {
 					}
 				});
 				JButton btnFillColor = new JButton("Fill color");
-				btnFillColor.setBackground(new Color(199, 21, 133));
+				btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+				btnFillColor.setBackground(new Color(240, 240, 240));
 				btnFillColor.setForeground(Color.DARK_GRAY);
-				btnFillColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 13));
+				btnFillColor.setFont(new Font("Tahoma", Font.BOLD, 13));
 				btnFillColor.addActionListener(new ActionListener() {
 					public void setDonut(Donut d) {
 						setPoint(d.getCenter());
@@ -234,10 +238,12 @@ public class DlgDonut extends JDialog {
 		}
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(new Color(245, 255, 250));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("OK");
+				okButton.setForeground(Color.DARK_GRAY);
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 
@@ -284,6 +290,7 @@ public class DlgDonut extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cancel");
+				cancelButton.setForeground(Color.DARK_GRAY);
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();

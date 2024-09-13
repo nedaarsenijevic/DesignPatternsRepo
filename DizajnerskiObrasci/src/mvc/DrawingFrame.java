@@ -77,23 +77,24 @@ public class DrawingFrame extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 800, 550);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setForeground(Color.BLACK);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-		contentPane.add(view, BorderLayout.CENTER);
+		contentPane.add(view, BorderLayout.SOUTH);
 
 		// LEFT BUTTONS PANNEL
 		JPanel tlgbButtonPanel = new JPanel();
-		tlgbButtonPanel.setBackground(new Color(255,223,255));
+		tlgbButtonPanel.setBackground(new Color(255, 240, 245));
 		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
 		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
 		
 		JLabel lblShapesSection = new JLabel("SHAPES");
 		
-		lblShapesSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-shapes-64.png"));
-		lblShapesSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 18));
+		lblShapesSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\shapes64.png"));
+		lblShapesSection.setFont(new Font("Calibri", Font.BOLD, 18));
 		lblShapesSection.setForeground(new Color(0, 0, 0));
 		lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
 		tlgbButtonPanel.add(lblShapesSection);
@@ -101,52 +102,55 @@ public class DrawingFrame extends JFrame {
 		//POINT BUTTON
 		tglbtnPoint = new JToggleButton("Point");
 		tglbtnPoint.setSelectedIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-point-30.png"));
-		tglbtnPoint.setBackground(new Color(240, 240, 240));
+		tglbtnPoint.setBackground(Color.WHITE);
 		tglbtnPoint.setForeground(new Color(0, 0, 0));
-		tglbtnPoint.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnPoint.setFont(new Font("Corbel", Font.BOLD, 14));
 		tglbtnPoint.setSelected(true);
 		tlgbButtonPanel.add(tglbtnPoint);
 		btngroupShape.add(tglbtnPoint);
 		
 		//LINE BUTTON
 		tglbtnLine = new JToggleButton("Line");
-		tglbtnLine.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnLine.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\line-chart.png"));
+		tglbtnLine.setFont(new Font("Corbel", Font.BOLD, 14));
 		tglbtnLine.setForeground(new Color(0, 0, 0));
-		tglbtnLine.setBackground(new Color(224, 255, 255));
+		tglbtnLine.setBackground(Color.WHITE);
 		tlgbButtonPanel.add(tglbtnLine);
 		btngroupShape.add(tglbtnLine);
 	
 		//RECTANGLE BUTTON
 		tglbtnRectangle = new JToggleButton("Rectangle");
-		tglbtnRectangle.setIcon(null);
-		tglbtnRectangle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnRectangle.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\frame.png"));
+		tglbtnRectangle.setFont(new Font("Corbel", Font.BOLD, 14));
 		tglbtnRectangle.setForeground(new Color(0, 0, 0));
-		tglbtnRectangle.setBackground(SystemColor.activeCaption);	
+		tglbtnRectangle.setBackground(Color.WHITE);	
 		tlgbButtonPanel.add(tglbtnRectangle);
 		btngroupShape.add(tglbtnRectangle);
 	
 		//CIRCLE BUTTON
 		tglbtnCircle = new JToggleButton("Circle");
-		tglbtnCircle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnCircle.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\rec (1).png"));
+		tglbtnCircle.setFont(new Font("Corbel", Font.BOLD, 14));
 		tglbtnCircle.setForeground(new Color(0, 0, 0));
-		tglbtnCircle.setBackground(SystemColor.activeCaption);
+		tglbtnCircle.setBackground(Color.WHITE);
 		tlgbButtonPanel.add(tglbtnCircle);
 		btngroupShape.add(tglbtnCircle);
 	
 		//DONUT BUTTON
 		tglbtnDonut = new JToggleButton("Donut");
-		tglbtnDonut.setIcon(null);
+		tglbtnDonut.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\donut (1).png"));
 		tglbtnDonut.setForeground(new Color(0, 0, 0));
-		tglbtnDonut.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		tglbtnDonut.setBackground(SystemColor.activeCaption);
+		tglbtnDonut.setFont(new Font("Corbel", Font.BOLD, 14));
+		tglbtnDonut.setBackground(Color.WHITE);
 		tlgbButtonPanel.add(tglbtnDonut);
 		btngroupShape.add(tglbtnDonut);
 		
 		//HEXAGON BUTTON
 		tglbtnHexagon = new JToggleButton("Hexagon");
+		tglbtnHexagon.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\hexagons.png"));
 		tglbtnHexagon.setForeground(new Color(0,0,0));
-		tglbtnHexagon.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		tglbtnHexagon.setBackground(SystemColor.activeCaption);
+		tglbtnHexagon.setFont(new Font("Corbel", Font.BOLD, 14));
+		tglbtnHexagon.setBackground(Color.WHITE);
 		tlgbButtonPanel.add(tglbtnHexagon);
 		btngroupShape.add(tglbtnHexagon);
 		
@@ -155,16 +159,17 @@ public class DrawingFrame extends JFrame {
 		
 		// COLOR PANNEL
 		JLabel lblColorsSection = new JLabel("COLORS");
-		lblColorsSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colors.png"));
-		lblColorsSection.setFont(new Font("Segoe UI Emoji", Font.BOLD, 18));
+		lblColorsSection.setIcon(null);
+		lblColorsSection.setFont(new Font("Calibri", Font.BOLD, 20));
 		lblColorsSection.setForeground(new Color(0, 0, 0));
 		lblColorsSection.setHorizontalAlignment(SwingConstants.CENTER);
 		tlgbButtonPanel.add(lblColorsSection);
 
 		// EDGE COLOR BUTTON
 		JButton btnEdgeColor = new JButton("Edge Color");
-		btnEdgeColor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		btnEdgeColor.setBackground(SystemColor.control);
+		btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+		btnEdgeColor.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnEdgeColor.setBackground(Color.WHITE);
 		btnEdgeColor.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        Color chosenEdgeColor = JColorChooser.showDialog(null, "Choose Edge Color", edgeColor);
@@ -179,8 +184,9 @@ public class DrawingFrame extends JFrame {
 
 		// FILL COLOR BUTTON
 		JButton btnFillColor = new JButton("Fill Color");
-		btnFillColor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		btnFillColor.setBackground(SystemColor.control);
+		btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+		btnFillColor.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnFillColor.setBackground(Color.WHITE);
 		btnFillColor.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        Color chosenFillColor = JColorChooser.showDialog(null, "Choose Fill Color", fillColor);
@@ -198,7 +204,7 @@ public class DrawingFrame extends JFrame {
 		
 		// RIGHT BUTTONS PANNEL
 		JPanel buttonPanel = new JPanel();
-		buttonPanel.setBackground(new Color(255, 223, 255));
+		buttonPanel.setBackground(new Color(255, 240, 245));
 		contentPane.add(buttonPanel, BorderLayout.EAST);
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
 		
@@ -212,16 +218,18 @@ public class DrawingFrame extends JFrame {
 
 		//SELECT BUTTON
 		tglbtnSelect = new JToggleButton("Select");
+		tglbtnSelect.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\selection.png"));
 		tglbtnSelect.setForeground(Color.DARK_GRAY);
-		tglbtnSelect.setBackground(new Color(176, 196, 222));
-		tglbtnSelect.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tglbtnSelect.setBackground(Color.WHITE);
+		tglbtnSelect.setFont(new Font("Corbel", Font.BOLD, 14));
 		buttonPanel.add(tglbtnSelect);
 		btngroupShape.add(tglbtnSelect);
 
 		//DELETE BUTTON
 		JButton btnDelete = new JButton("Delete");
+		btnDelete.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\delete.png"));
 		btnDelete.setForeground(Color.DARK_GRAY);
-		btnDelete.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnDelete.setFont(new Font("Corbel", Font.BOLD, 14));
 		btnDelete.setBackground(Color.WHITE);
 		buttonPanel.add(btnDelete);
 
@@ -233,7 +241,8 @@ public class DrawingFrame extends JFrame {
 
 		//MODIFY BUTTON
 		JButton btnModify = new JButton("Modify");
-		btnModify.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		btnModify.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\software.png"));
+		btnModify.setFont(new Font("Corbel", Font.BOLD, 14));
 		btnModify.setForeground(Color.DARK_GRAY);
 		btnModify.setBackground(Color.WHITE);
 		btnModify.addActionListener(new ActionListener() {

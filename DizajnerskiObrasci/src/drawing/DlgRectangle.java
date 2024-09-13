@@ -23,6 +23,7 @@ import java.awt.Font;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
 
 public class DlgRectangle extends JDialog {
 	private JTextField textFieldX;
@@ -47,41 +48,45 @@ public class DlgRectangle extends JDialog {
 		}
 	}
 
+	
 	/**
 	 * Create the dialog.
 	 */
 	public DlgRectangle() {
+		getContentPane().setBackground(new Color(245, 255, 250));
 		setModal(true);
 		setTitle("Rectangle");
 		setResizable(false);
-		setBounds(100, 100, 330, 250);
+		setBounds(100, 100, 451, 299);
 		GridBagLayout gridBagLayout = new GridBagLayout();
 		gridBagLayout.columnWidths = new int[] { 434, 0 };
-		gridBagLayout.rowHeights = new int[] { 228, 33, 0 };
+		gridBagLayout.rowHeights = new int[] { 228, 0, 0, 0, 33, 0 };
 		gridBagLayout.columnWeights = new double[] { 1.0, Double.MIN_VALUE };
-		gridBagLayout.rowWeights = new double[] { 1.0, 0.0, Double.MIN_VALUE };
+		gridBagLayout.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };
 		getContentPane().setLayout(gridBagLayout);
 		{
 			JPanel contentPanel = new JPanel();
-			contentPanel.setBackground(new Color(250, 235, 215));
+			contentPanel.setBackground(new Color(245, 255, 250));
 			GridBagConstraints gbc_contentPanel = new GridBagConstraints();
+			gbc_contentPanel.gridheight = 3;
 			gbc_contentPanel.insets = new Insets(0, 0, 5, 0);
 			gbc_contentPanel.fill = GridBagConstraints.BOTH;
 			gbc_contentPanel.gridx = 0;
 			gbc_contentPanel.gridy = 0;
 			getContentPane().add(contentPanel, gbc_contentPanel);
 			GridBagLayout gbl_contentPanel = new GridBagLayout();
-			gbl_contentPanel.columnWidths = new int[] { 170, 0, 0, 93, 0 };
-			gbl_contentPanel.rowHeights = new int[] { 19, 0, 0, 0, 0, 0, 0, 0, 0 };
-			gbl_contentPanel.columnWeights = new double[] { 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };
-			gbl_contentPanel.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+			gbl_contentPanel.columnWidths = new int[] { 170, 0, 0, 0, 0, 0, 93, 0 };
+			gbl_contentPanel.rowHeights = new int[] { 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+			gbl_contentPanel.columnWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };
+			gbl_contentPanel.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
 			contentPanel.setLayout(gbl_contentPanel);
 			{
 				JLabel lblDialogName = new JLabel("RECTANGLE");
-				lblDialogName.setForeground(new Color(255, 20, 147));
-				lblDialogName.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+				lblDialogName.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\rect50.png"));
+				lblDialogName.setForeground(Color.DARK_GRAY);
+				lblDialogName.setFont(new Font("Calibri", Font.BOLD, 24));
 				GridBagConstraints gbc_lblDialogName = new GridBagConstraints();
-				gbc_lblDialogName.gridwidth = 4;
+				gbc_lblDialogName.gridwidth = 7;
 				gbc_lblDialogName.insets = new Insets(0, 0, 5, 0);
 				gbc_lblDialogName.gridx = 0;
 				gbc_lblDialogName.gridy = 0;
@@ -89,8 +94,8 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				JLabel lblXCoordinate = new JLabel("Choose X coordinate:");
-				lblXCoordinate.setForeground(new Color(255, 20, 147));
-				lblXCoordinate.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+				lblXCoordinate.setForeground(Color.DARK_GRAY);
+				lblXCoordinate.setFont(new Font("Calibri", Font.BOLD, 18));
 				GridBagConstraints gbc_lblXCoordinate = new GridBagConstraints();
 				gbc_lblXCoordinate.anchor = GridBagConstraints.EAST;
 				gbc_lblXCoordinate.insets = new Insets(0, 0, 5, 5);
@@ -100,7 +105,9 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				textFieldX = new JTextField();
+				textFieldX.setBackground(new Color(255, 240, 245));
 				GridBagConstraints gbc_textFieldX = new GridBagConstraints();
+				gbc_textFieldX.gridwidth = 6;
 				gbc_textFieldX.insets = new Insets(0, 0, 5, 5);
 				gbc_textFieldX.fill = GridBagConstraints.HORIZONTAL;
 				gbc_textFieldX.gridx = 1;
@@ -110,8 +117,8 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				JLabel lblYCoordinate = new JLabel("Choose Y coordinate:");
-				lblYCoordinate.setForeground(new Color(255, 20, 147));
-				lblYCoordinate.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+				lblYCoordinate.setForeground(Color.DARK_GRAY);
+				lblYCoordinate.setFont(new Font("Calibri", Font.BOLD, 18));
 				GridBagConstraints gbc_lblYCoordinate = new GridBagConstraints();
 				gbc_lblYCoordinate.anchor = GridBagConstraints.EAST;
 				gbc_lblYCoordinate.insets = new Insets(0, 0, 5, 5);
@@ -121,7 +128,9 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				textFieldY = new JTextField();
+				textFieldY.setBackground(new Color(255, 240, 245));
 				GridBagConstraints gbc_textFieldY = new GridBagConstraints();
+				gbc_textFieldY.gridwidth = 6;
 				gbc_textFieldY.insets = new Insets(0, 0, 5, 5);
 				gbc_textFieldY.fill = GridBagConstraints.HORIZONTAL;
 				gbc_textFieldY.gridx = 1;
@@ -139,8 +148,8 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				JLabel lblWidth = new JLabel("Width:");
-				lblWidth.setForeground(new Color(255, 20, 147));
-				lblWidth.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+				lblWidth.setForeground(Color.DARK_GRAY);
+				lblWidth.setFont(new Font("Calibri", Font.BOLD, 18));
 				GridBagConstraints gbc_lblWidth = new GridBagConstraints();
 				gbc_lblWidth.anchor = GridBagConstraints.EAST;
 				gbc_lblWidth.insets = new Insets(0, 0, 5, 5);
@@ -150,7 +159,9 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				textFieldWidth = new JTextField();
+				textFieldWidth.setBackground(new Color(255, 240, 245));
 				GridBagConstraints gbc_textFieldWidth = new GridBagConstraints();
+				gbc_textFieldWidth.gridwidth = 6;
 				gbc_textFieldWidth.insets = new Insets(0, 0, 5, 5);
 				gbc_textFieldWidth.fill = GridBagConstraints.HORIZONTAL;
 				gbc_textFieldWidth.gridx = 1;
@@ -160,8 +171,8 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				JLabel lblHeight = new JLabel("Height:");
-				lblHeight.setForeground(new Color(255, 20, 147));
-				lblHeight.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+				lblHeight.setForeground(Color.DARK_GRAY);
+				lblHeight.setFont(new Font("Calibri", Font.BOLD, 18));
 				GridBagConstraints gbc_lblHeight = new GridBagConstraints();
 				gbc_lblHeight.anchor = GridBagConstraints.EAST;
 				gbc_lblHeight.insets = new Insets(0, 0, 5, 5);
@@ -171,7 +182,9 @@ public class DlgRectangle extends JDialog {
 			}
 			{
 				textFieldHeight = new JTextField();
+				textFieldHeight.setBackground(new Color(255, 240, 245));
 				GridBagConstraints gbc_textFieldHeight = new GridBagConstraints();
+				gbc_textFieldHeight.gridwidth = 6;
 				gbc_textFieldHeight.insets = new Insets(0, 0, 5, 5);
 				gbc_textFieldHeight.fill = GridBagConstraints.HORIZONTAL;
 				gbc_textFieldHeight.gridx = 1;
@@ -182,7 +195,8 @@ public class DlgRectangle extends JDialog {
 			{
 				{
 					JButton btnFillColor = new JButton("Fill color");
-					btnFillColor.setBackground(new Color(255, 182, 193));
+					btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+					btnFillColor.setBackground(new Color(240, 240, 240));
 					btnFillColor.addActionListener(new ActionListener() {
 						public void actionPerformed(ActionEvent e) {
 							fillColor = JColorChooser.showDialog(null, "Choose fill color", fillColor);
@@ -201,17 +215,18 @@ public class DlgRectangle extends JDialog {
 						gbc_lblBreak.gridy = 6;
 						contentPanel.add(lblBreak, gbc_lblBreak);
 					}
-					btnFillColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 14));
+					btnFillColor.setFont(new Font("Tahoma", Font.PLAIN, 13));
 					GridBagConstraints gbc_btnFillColor = new GridBagConstraints();
 					gbc_btnFillColor.anchor = GridBagConstraints.EAST;
-					gbc_btnFillColor.insets = new Insets(0, 0, 0, 5);
+					gbc_btnFillColor.insets = new Insets(0, 0, 5, 5);
 					gbc_btnFillColor.gridx = 0;
 					gbc_btnFillColor.gridy = 7;
 					contentPanel.add(btnFillColor, gbc_btnFillColor);
 				}
 			}
 			JButton btnEdgeColor = new JButton("Edge color");
-			btnEdgeColor.setBackground(new Color(255, 182, 193));
+			btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+			btnEdgeColor.setBackground(new Color(240, 240, 240));
 			btnEdgeColor.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					edgeColor = JColorChooser.showDialog(null, "Choose edge color", edgeColor);
@@ -222,26 +237,22 @@ public class DlgRectangle extends JDialog {
 					btnEdgeColor.setBackground(edgeColor);
 				}
 			});
-			btnEdgeColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 14));
+			btnEdgeColor.setFont(new Font("Tahoma", Font.PLAIN, 13));
 			GridBagConstraints gbc_btnEdgeColor = new GridBagConstraints();
-			gbc_btnEdgeColor.insets = new Insets(0, 0, 0, 5);
-			gbc_btnEdgeColor.anchor = GridBagConstraints.WEST;
-			gbc_btnEdgeColor.gridx = 1;
+			gbc_btnEdgeColor.insets = new Insets(0, 0, 5, 5);
+			gbc_btnEdgeColor.anchor = GridBagConstraints.EAST;
+			gbc_btnEdgeColor.gridx = 3;
 			gbc_btnEdgeColor.gridy = 7;
 			contentPanel.add(btnEdgeColor, gbc_btnEdgeColor);
-		}
-		{
-			JPanel buttonPane = new JPanel();
-			buttonPane.setBackground(new Color(250, 235, 215));
-			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
-			GridBagConstraints gbc_buttonPane = new GridBagConstraints();
-			gbc_buttonPane.anchor = GridBagConstraints.NORTH;
-			gbc_buttonPane.fill = GridBagConstraints.HORIZONTAL;
-			gbc_buttonPane.gridx = 0;
-			gbc_buttonPane.gridy = 1;
-			getContentPane().add(buttonPane, gbc_buttonPane);
 			{
 				JButton okButton = new JButton("OK");
+				GridBagConstraints gbc_okButton = new GridBagConstraints();
+				gbc_okButton.gridwidth = 2;
+				gbc_okButton.anchor = GridBagConstraints.EAST;
+				gbc_okButton.insets = new Insets(0, 0, 5, 5);
+				gbc_okButton.gridx = 4;
+				gbc_okButton.gridy = 9;
+				contentPanel.add(okButton, gbc_okButton);
 				okButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
@@ -275,11 +286,16 @@ public class DlgRectangle extends JDialog {
 					}
 				});
 				okButton.setActionCommand("OK");
-				buttonPane.add(okButton);
 				getRootPane().setDefaultButton(okButton);
 			}
 			{
 				JButton cancelButton = new JButton("Cancel");
+				GridBagConstraints gbc_cancelButton = new GridBagConstraints();
+				gbc_cancelButton.anchor = GridBagConstraints.WEST;
+				gbc_cancelButton.insets = new Insets(0, 0, 5, 0);
+				gbc_cancelButton.gridx = 6;
+				gbc_cancelButton.gridy = 9;
+				contentPanel.add(cancelButton, gbc_cancelButton);
 				cancelButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
@@ -287,8 +303,18 @@ public class DlgRectangle extends JDialog {
 					}
 				});
 				cancelButton.setActionCommand("Cancel");
-				buttonPane.add(cancelButton);
 			}
+		}
+		{
+			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(new Color(245, 255, 250));
+			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
+			GridBagConstraints gbc_buttonPane = new GridBagConstraints();
+			gbc_buttonPane.anchor = GridBagConstraints.NORTH;
+			gbc_buttonPane.fill = GridBagConstraints.HORIZONTAL;
+			gbc_buttonPane.gridx = 0;
+			gbc_buttonPane.gridy = 4;
+			getContentPane().add(buttonPane, gbc_buttonPane);
 		}
 
 	}

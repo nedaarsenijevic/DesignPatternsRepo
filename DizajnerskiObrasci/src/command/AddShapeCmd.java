@@ -8,7 +8,7 @@ public class AddShapeCmd implements Command {
 	private Shape shape;
 	private DrawingModel model;
 	
-	public AddShapeCmd(Shape shpae, DrawingModel model)
+	public AddShapeCmd(Shape shape, DrawingModel model)
 	{
 		this.shape = shape;
 		this.model = model;	
@@ -16,13 +16,11 @@ public class AddShapeCmd implements Command {
 	
 	@Override
 	public void execute() {
-		// TODO Auto-generated method stub
 		model.add(shape);	
 	}
 
 	@Override
 	public void unexecute() {
-		// TODO Auto-generated method stub
 		model.remove(shape);
 		
 	}

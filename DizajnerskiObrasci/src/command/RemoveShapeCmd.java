@@ -7,6 +7,7 @@ public class RemoveShapeCmd implements Command {
 	
 	private Shape shape;
 	private DrawingModel model;
+	private int index;
 	
 	public RemoveShapeCmd(Shape shape, DrawingModel model) {
 		this.shape = shape;
@@ -14,17 +15,19 @@ public class RemoveShapeCmd implements Command {
 	}
 
 	@Override
-	public void execute() {
-		// TODO Auto-generated method stub
+	public void execute() 
+	{
+		index = model.getShapes().indexOf(shape);
 		model.remove(shape);
-		
 	}
 
 	@Override
 	public void unexecute() {
-		// TODO Auto-generated method stub
-		model.add(shape);
-		
+		model.getShapes().add(index, shape);
 	}
-
+	
+	@Override
+	public String toString() {
+		return null;
+	};
 }

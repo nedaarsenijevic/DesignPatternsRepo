@@ -44,32 +44,32 @@ public class DlgHexagonAdapter extends JDialog {
         setModal(true);
         setBounds(100, 100, 450, 300);
         getContentPane().setLayout(new BorderLayout());
-        contentPanel.setBackground(new Color(250, 235, 215));
+        contentPanel.setBackground(new Color(245, 255, 250));
         contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
         getContentPane().add(contentPanel, BorderLayout.CENTER);
         GridBagLayout gbl_contentPanel = new GridBagLayout();
         gbl_contentPanel.columnWidths = new int[]{0, 0, 0};
-        gbl_contentPanel.rowHeights = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0};
+        gbl_contentPanel.rowHeights = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
         gbl_contentPanel.columnWeights = new double[]{1.0, 1.0, Double.MIN_VALUE};
-        gbl_contentPanel.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+        gbl_contentPanel.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
         contentPanel.setLayout(gbl_contentPanel);
         {
             JLabel lblDialogName = new JLabel("HEXAGON");
-            lblDialogName.setForeground(Color.MAGENTA);
-            lblDialogName.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 24));
+            lblDialogName.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\hexa64.png"));
+            lblDialogName.setForeground(Color.DARK_GRAY);
+            lblDialogName.setFont(new Font("Calibri", Font.BOLD, 24));
             GridBagConstraints gbc_lblDialogName = new GridBagConstraints();
             gbc_lblDialogName.gridwidth = 2;
-            gbc_lblDialogName.insets = new Insets(0, 0, 5, 5);
+            gbc_lblDialogName.insets = new Insets(0, 0, 5, 0);
             gbc_lblDialogName.gridx = 0;
             gbc_lblDialogName.gridy = 0;
             contentPanel.add(lblDialogName, gbc_lblDialogName);
         }
         {
-            JLabel lblXCenter = new JLabel("X Center:");
+            JLabel lblXCenter = new JLabel("X center coordinate:");
             lblXCenter.setForeground(Color.DARK_GRAY);
-            lblXCenter.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+            lblXCenter.setFont(new Font("Calibri", Font.BOLD, 18));
             GridBagConstraints gbc_lblXCenter = new GridBagConstraints();
-            gbc_lblXCenter.anchor = GridBagConstraints.WEST;
             gbc_lblXCenter.insets = new Insets(0, 0, 5, 5);
             gbc_lblXCenter.gridx = 0;
             gbc_lblXCenter.gridy = 2;
@@ -77,7 +77,7 @@ public class DlgHexagonAdapter extends JDialog {
         }
         {
             textFieldXCenter = new JTextField();
-            textFieldXCenter.setBackground(UIManager.getColor("info"));
+            textFieldXCenter.setBackground(new Color(255, 240, 245));
             GridBagConstraints gbc_textFieldXCenter = new GridBagConstraints();
             gbc_textFieldXCenter.insets = new Insets(0, 0, 5, 0);
             gbc_textFieldXCenter.fill = GridBagConstraints.HORIZONTAL;
@@ -87,90 +87,94 @@ public class DlgHexagonAdapter extends JDialog {
             textFieldXCenter.setColumns(10);
         }
         {
-            JLabel lblYCenter = new JLabel("Y Center:");
-            lblYCenter.setForeground(Color.DARK_GRAY);
-            lblYCenter.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
-            GridBagConstraints gbc_lblYCenter = new GridBagConstraints();
-            gbc_lblYCenter.insets = new Insets(0, 0, 5, 5);
-            gbc_lblYCenter.anchor = GridBagConstraints.WEST;
-            gbc_lblYCenter.gridx = 0;
-            gbc_lblYCenter.gridy = 3;
-            contentPanel.add(lblYCenter, gbc_lblYCenter);
         }
         {
-            textFieldYCenter = new JTextField();
-            textFieldYCenter.setBackground(UIManager.getColor("info"));
-            GridBagConstraints gbc_textFieldYCenter = new GridBagConstraints();
-            gbc_textFieldYCenter.insets = new Insets(0, 0, 5, 0);
-            gbc_textFieldYCenter.fill = GridBagConstraints.HORIZONTAL;
-            gbc_textFieldYCenter.gridx = 1;
-            gbc_textFieldYCenter.gridy = 3;
-            contentPanel.add(textFieldYCenter, gbc_textFieldYCenter);
-            textFieldYCenter.setColumns(10);
+            {
+                JLabel lblYCenter = new JLabel("Y center coordinate:");
+                lblYCenter.setForeground(Color.DARK_GRAY);
+                lblYCenter.setFont(new Font("Calibri", Font.BOLD, 18));
+                GridBagConstraints gbc_lblYCenter = new GridBagConstraints();
+                gbc_lblYCenter.insets = new Insets(0, 0, 5, 5);
+                gbc_lblYCenter.gridx = 0;
+                gbc_lblYCenter.gridy = 4;
+                contentPanel.add(lblYCenter, gbc_lblYCenter);
+            }
+            {
+                textFieldYCenter = new JTextField();
+                textFieldYCenter.setBackground(new Color(255, 240, 245));
+                GridBagConstraints gbc_textFieldYCenter = new GridBagConstraints();
+                gbc_textFieldYCenter.insets = new Insets(0, 0, 5, 0);
+                gbc_textFieldYCenter.fill = GridBagConstraints.HORIZONTAL;
+                gbc_textFieldYCenter.gridx = 1;
+                gbc_textFieldYCenter.gridy = 4;
+                contentPanel.add(textFieldYCenter, gbc_textFieldYCenter);
+                textFieldYCenter.setColumns(10);
+            }
+            {
+                JLabel lblRadius = new JLabel("Radius:");
+                lblRadius.setForeground(Color.DARK_GRAY);
+                lblRadius.setFont(new Font("Calibri", Font.BOLD, 18));
+                GridBagConstraints gbc_lblRadius = new GridBagConstraints();
+                gbc_lblRadius.insets = new Insets(0, 0, 5, 5);
+                gbc_lblRadius.gridx = 0;
+                gbc_lblRadius.gridy = 6;
+                contentPanel.add(lblRadius, gbc_lblRadius);
+            }
+            {
+                textFieldRadius = new JTextField();
+                textFieldRadius.setBackground(new Color(255, 240, 245));
+                GridBagConstraints gbc_textFieldRadius = new GridBagConstraints();
+                gbc_textFieldRadius.insets = new Insets(0, 0, 5, 0);
+                gbc_textFieldRadius.fill = GridBagConstraints.HORIZONTAL;
+                gbc_textFieldRadius.gridx = 1;
+                gbc_textFieldRadius.gridy = 6;
+                contentPanel.add(textFieldRadius, gbc_textFieldRadius);
+                textFieldRadius.setColumns(10);
+            }
         }
-        {
-            JLabel lblRadius = new JLabel("Radius:");
-            lblRadius.setForeground(Color.DARK_GRAY);
-            lblRadius.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
-            GridBagConstraints gbc_lblRadius = new GridBagConstraints();
-            gbc_lblRadius.insets = new Insets(0, 0, 5, 5);
-            gbc_lblRadius.anchor = GridBagConstraints.WEST;
-            gbc_lblRadius.gridx = 0;
-            gbc_lblRadius.gridy = 4;
-            contentPanel.add(lblRadius, gbc_lblRadius);
-        }
-        {
-            textFieldRadius = new JTextField();
-            textFieldRadius.setBackground(UIManager.getColor("info"));
-            GridBagConstraints gbc_textFieldRadius = new GridBagConstraints();
-            gbc_textFieldRadius.insets = new Insets(0, 0, 5, 0);
-            gbc_textFieldRadius.fill = GridBagConstraints.HORIZONTAL;
-            gbc_textFieldRadius.gridx = 1;
-            gbc_textFieldRadius.gridy = 4;
-            contentPanel.add(textFieldRadius, gbc_textFieldRadius);
-            textFieldRadius.setColumns(10);
-        }
-        {
-            JButton btnEdgeColor = new JButton("Edge Color");
-            btnEdgeColor.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    edgeColor = JColorChooser.showDialog(null, "Choose Edge Color", edgeColor);
-                    if (edgeColor == null) {
-                        edgeColor = Color.BLACK;
-                    }
-                    btnEdgeColor.setBackground(edgeColor);
+        JButton btnFillColor = new JButton("Fill Color");
+        GridBagConstraints gbc_btnFillColor = new GridBagConstraints();
+        gbc_btnFillColor.anchor = GridBagConstraints.EAST;
+        gbc_btnFillColor.insets = new Insets(0, 0, 0, 5);
+        gbc_btnFillColor.gridx = 0;
+        gbc_btnFillColor.gridy = 8;
+        contentPanel.add(btnFillColor, gbc_btnFillColor);
+        btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+        btnFillColor.setFont(new Font("Tahoma", Font.BOLD, 13));
+        JButton btnEdgeColor = new JButton("Edge Color");
+        GridBagConstraints gbc_btnEdgeColor = new GridBagConstraints();
+        gbc_btnEdgeColor.anchor = GridBagConstraints.WEST;
+        gbc_btnEdgeColor.gridx = 1;
+        gbc_btnEdgeColor.gridy = 8;
+        contentPanel.add(btnEdgeColor, gbc_btnEdgeColor);
+        btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+        btnEdgeColor.setFont(new Font("Tahoma", Font.BOLD, 13));
+        btnEdgeColor.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                edgeColor = JColorChooser.showDialog(null, "Choose Edge Color", edgeColor);
+                if (edgeColor == null) {
+                    edgeColor = Color.BLACK;
                 }
-            });
-            GridBagConstraints gbc_btnEdgeColor = new GridBagConstraints();
-            gbc_btnEdgeColor.gridwidth = 2;
-            gbc_btnEdgeColor.gridx = 0;
-            gbc_btnEdgeColor.gridy = 5;
-            contentPanel.add(btnEdgeColor, gbc_btnEdgeColor);
-        }
-        {
-            JButton btnFillColor = new JButton("Fill Color");
-            btnFillColor.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    fillColor = JColorChooser.showDialog(null, "Choose Fill Color", fillColor);
-                    if (fillColor == null) {
-                        fillColor = Color.WHITE;
-                    }
-                    btnFillColor.setBackground(fillColor);
+                btnEdgeColor.setBackground(edgeColor);
+            }
+        });
+        btnFillColor.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                fillColor = JColorChooser.showDialog(null, "Choose Fill Color", fillColor);
+                if (fillColor == null) {
+                    fillColor = Color.WHITE;
                 }
-            });
-            GridBagConstraints gbc_btnFillColor = new GridBagConstraints();
-            gbc_btnFillColor.gridwidth = 2;
-            gbc_btnFillColor.gridx = 0;
-            gbc_btnFillColor.gridy = 6;
-            contentPanel.add(btnFillColor, gbc_btnFillColor);
-        }
+                btnFillColor.setBackground(fillColor);
+            }
+        });
         {
             JPanel buttonPane = new JPanel();
-            buttonPane.setBackground(new Color(250, 235, 215));
+            buttonPane.setBackground(new Color(245, 255, 250));
             buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
             getContentPane().add(buttonPane, BorderLayout.SOUTH);
             {
                 JButton okButton = new JButton("OK");
+                okButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
                 okButton.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         try {
@@ -199,6 +203,7 @@ public class DlgHexagonAdapter extends JDialog {
             }
             {
                 JButton cancelButton = new JButton("Cancel");
+                cancelButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
                 cancelButton.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         dispose();

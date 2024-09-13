@@ -26,6 +26,7 @@ import javax.swing.JColorChooser;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.UIManager;
+import javax.swing.ImageIcon;
 
 public class DlgPoint extends JDialog {
 
@@ -58,7 +59,7 @@ public class DlgPoint extends JDialog {
 		setModal(true);
 		setBounds(100, 100, 330, 225);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(Color.WHITE);
+		contentPanel.setBackground(new Color(245, 255, 250));
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.NORTH);
 		GridBagLayout gbl_contentPanel = new GridBagLayout();
@@ -69,11 +70,12 @@ public class DlgPoint extends JDialog {
 		contentPanel.setLayout(gbl_contentPanel);
 		{
 			JLabel lblDialogName = new JLabel("POINT");
-			lblDialogName.setForeground(new Color(255, 20, 147));
-			lblDialogName.setFont(new Font("Baskerville Old Face", Font.PLAIN, 22));
+			lblDialogName.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\point32.png"));
+			lblDialogName.setForeground(Color.DARK_GRAY);
+			lblDialogName.setFont(new Font("Calibri", Font.BOLD, 23));
 			GridBagConstraints gbc_lblDialogName = new GridBagConstraints();
 			gbc_lblDialogName.gridwidth = 7;
-			gbc_lblDialogName.insets = new Insets(0, 0, 5, 5);
+			gbc_lblDialogName.insets = new Insets(0, 0, 5, 0);
 			gbc_lblDialogName.gridx = 0;
 			gbc_lblDialogName.gridy = 0;
 			contentPanel.add(lblDialogName, gbc_lblDialogName);
@@ -88,7 +90,7 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			JLabel lblXcoordinate = new JLabel("X coordinate:");
-			lblXcoordinate.setForeground(new Color(255, 20, 147));
+			lblXcoordinate.setForeground(Color.DARK_GRAY);
 			lblXcoordinate.setFont(new Font("Baskerville Old Face", Font.PLAIN, 18));
 			GridBagConstraints gbc_lblXcoordinate = new GridBagConstraints();
 			gbc_lblXcoordinate.gridwidth = 2;
@@ -100,7 +102,7 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			textFieldX = new JTextField();
-			textFieldX.setBackground(new Color(255, 228, 196));
+			textFieldX.setBackground(new Color(255, 240, 245));
 			textFieldX.setForeground(Color.BLACK);
 			textFieldX.setFont(new Font("Bookman Old Style", Font.PLAIN, 11));
 			GridBagConstraints gbc_textFieldX = new GridBagConstraints();
@@ -114,7 +116,7 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			JLabel lblYCoordinate = new JLabel("Y coordinate:");
-			lblYCoordinate.setForeground(new Color(255, 20, 147));
+			lblYCoordinate.setForeground(Color.DARK_GRAY);
 			lblYCoordinate.setFont(new Font("Baskerville Old Face", Font.PLAIN, 18));
 			GridBagConstraints gbc_lblYCoordinate = new GridBagConstraints();
 			gbc_lblYCoordinate.gridwidth = 2;
@@ -126,7 +128,7 @@ public class DlgPoint extends JDialog {
 		}
 		{
 			textFieldY = new JTextField();
-			textFieldY.setBackground(new Color(255, 235, 205));
+			textFieldY.setBackground(new Color(255, 240, 245));
 			textFieldY.setForeground(new Color(255, 218, 185));
 			textFieldY.setFont(new Font("Bookman Old Style", Font.PLAIN, 11));
 			GridBagConstraints gbc_textFieldY = new GridBagConstraints();
@@ -139,33 +141,13 @@ public class DlgPoint extends JDialog {
 			textFieldY.setColumns(10);
 		}
 		{
-			JButton btnColor = new JButton("Color");
-			btnColor.setBackground(Color.LIGHT_GRAY);
-			btnColor.setForeground(Color.BLACK);
-			btnColor.setFont(new Font("Bookman Old Style", Font.PLAIN, 14));
-			btnColor.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					color = JColorChooser.showDialog(null, "Choose color", color);
-					if (color == null) {
-						color = Color.BLACK;
-					}
-					btnColor.setBackground(color);
-				}
-			});
-			GridBagConstraints gbc_btnColor = new GridBagConstraints();
-			gbc_btnColor.insets = new Insets(0, 0, 0, 5);
-			gbc_btnColor.gridwidth = 7;
-			gbc_btnColor.gridx = 0;
-			gbc_btnColor.gridy = 5;
-			contentPanel.add(btnColor, gbc_btnColor);
-		}
-		{
 			JPanel buttonPane = new JPanel();
-			buttonPane.setBackground(Color.WHITE);
+			buttonPane.setBackground(new Color(245, 255, 250));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("OK");
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 13));
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						try {
@@ -188,12 +170,30 @@ public class DlgPoint extends JDialog {
 
 					}
 				});
+				{
+					JButton btnColor = new JButton("Color");
+					buttonPane.add(btnColor);
+					btnColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+					btnColor.setBackground(new Color(240, 240, 240));
+					btnColor.setForeground(Color.DARK_GRAY);
+					btnColor.setFont(new Font("Tahoma", Font.BOLD, 14));
+					btnColor.addActionListener(new ActionListener() {
+						public void actionPerformed(ActionEvent e) {
+							color = JColorChooser.showDialog(null, "Choose color", color);
+							if (color == null) {
+								color = Color.BLACK;
+							}
+							btnColor.setBackground(color);
+						}
+					});
+				}
 				okButton.setActionCommand("OK");
 				buttonPane.add(okButton);
 				getRootPane().setDefaultButton(okButton);
 			}
 			{
 				JButton cancelButton = new JButton("Cancel");
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 13));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent arg0) {
 						dispose();

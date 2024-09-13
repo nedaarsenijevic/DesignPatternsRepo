@@ -26,6 +26,7 @@ import javax.swing.JTextField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.UIManager;
+import javax.swing.ImageIcon;
 
 public class DlgLine extends JDialog {
 
@@ -60,7 +61,7 @@ public class DlgLine extends JDialog {
 		setModal(true);
 		setBounds(100, 100, 450, 300);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(new Color(250, 235, 215));
+		contentPanel.setBackground(new Color(245, 255, 250));
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		GridBagLayout gbl_contentPanel = new GridBagLayout();
@@ -71,8 +72,9 @@ public class DlgLine extends JDialog {
 		contentPanel.setLayout(gbl_contentPanel);
 		{
 			JLabel lblDialogName = new JLabel("LINE");
-			lblDialogName.setForeground(Color.MAGENTA);
-			lblDialogName.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 24));
+			lblDialogName.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\lineee64.png"));
+			lblDialogName.setForeground(Color.DARK_GRAY);
+			lblDialogName.setFont(new Font("Calibri", Font.BOLD, 24));
 			GridBagConstraints gbc_lblDialogName = new GridBagConstraints();
 			gbc_lblDialogName.gridwidth = 2;
 			gbc_lblDialogName.insets = new Insets(0, 0, 5, 5);
@@ -81,10 +83,11 @@ public class DlgLine extends JDialog {
 			contentPanel.add(lblDialogName, gbc_lblDialogName);
 		}
 		{
-			JLabel lblStartPointCoordinates = new JLabel("Choose START point coordinates");
-			lblStartPointCoordinates.setForeground(Color.MAGENTA);
-			lblStartPointCoordinates.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 22));
+			JLabel lblStartPointCoordinates = new JLabel("");
+			lblStartPointCoordinates.setForeground(Color.DARK_GRAY);
+			lblStartPointCoordinates.setFont(new Font("Calibri", Font.ITALIC, 19));
 			GridBagConstraints gbc_lblStartPointCoordinates = new GridBagConstraints();
+			gbc_lblStartPointCoordinates.anchor = GridBagConstraints.WEST;
 			gbc_lblStartPointCoordinates.gridwidth = 2;
 			gbc_lblStartPointCoordinates.insets = new Insets(0, 0, 5, 0);
 			gbc_lblStartPointCoordinates.gridx = 0;
@@ -92,11 +95,10 @@ public class DlgLine extends JDialog {
 			contentPanel.add(lblStartPointCoordinates, gbc_lblStartPointCoordinates);
 		}
 		{
-			JLabel lblXCoordinate = new JLabel("X coordinate:");
+			JLabel lblXCoordinate = new JLabel("X start coordinate:");
 			lblXCoordinate.setForeground(Color.DARK_GRAY);
-			lblXCoordinate.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblXCoordinate.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblXCoordinate = new GridBagConstraints();
-			gbc_lblXCoordinate.anchor = GridBagConstraints.WEST;
 			gbc_lblXCoordinate.insets = new Insets(0, 0, 5, 5);
 			gbc_lblXCoordinate.gridx = 0;
 			gbc_lblXCoordinate.gridy = 2;
@@ -104,7 +106,7 @@ public class DlgLine extends JDialog {
 		}
 		{
 			textFieldX = new JTextField();
-			textFieldX.setBackground(UIManager.getColor("info"));
+			textFieldX.setBackground(new Color(255, 240, 245));
 			GridBagConstraints gbc_textFieldX = new GridBagConstraints();
 			gbc_textFieldX.insets = new Insets(0, 0, 5, 0);
 			gbc_textFieldX.fill = GridBagConstraints.HORIZONTAL;
@@ -114,19 +116,18 @@ public class DlgLine extends JDialog {
 			textFieldX.setColumns(10);
 		}
 		{
-			JLabel lblYCoordinate = new JLabel("Y coordinate:");
+			JLabel lblYCoordinate = new JLabel("Y start coordinate:");
 			lblYCoordinate.setForeground(Color.DARK_GRAY);
-			lblYCoordinate.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblYCoordinate.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblYCoordinate = new GridBagConstraints();
 			gbc_lblYCoordinate.insets = new Insets(0, 0, 5, 5);
-			gbc_lblYCoordinate.anchor = GridBagConstraints.WEST;
 			gbc_lblYCoordinate.gridx = 0;
 			gbc_lblYCoordinate.gridy = 3;
 			contentPanel.add(lblYCoordinate, gbc_lblYCoordinate);
 		}
 		{
 			textFieldY = new JTextField();
-			textFieldY.setBackground(UIManager.getColor("info"));
+			textFieldY.setBackground(new Color(255, 240, 245));
 			GridBagConstraints gbc_textFieldY = new GridBagConstraints();
 			gbc_textFieldY.insets = new Insets(0, 0, 5, 0);
 			gbc_textFieldY.fill = GridBagConstraints.HORIZONTAL;
@@ -136,10 +137,11 @@ public class DlgLine extends JDialog {
 			textFieldY.setColumns(10);
 		}
 		{
-			JLabel lblEndPointCoordinates = new JLabel("Choose END point coordinates");
-			lblEndPointCoordinates.setForeground(Color.MAGENTA);
-			lblEndPointCoordinates.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 22));
+			JLabel lblEndPointCoordinates = new JLabel("");
+			lblEndPointCoordinates.setForeground(Color.DARK_GRAY);
+			lblEndPointCoordinates.setFont(new Font("Calibri", Font.ITALIC, 19));
 			GridBagConstraints gbc_lblEndPointCoordinates = new GridBagConstraints();
+			gbc_lblEndPointCoordinates.anchor = GridBagConstraints.WEST;
 			gbc_lblEndPointCoordinates.gridwidth = 2;
 			gbc_lblEndPointCoordinates.insets = new Insets(0, 0, 5, 0);
 			gbc_lblEndPointCoordinates.gridx = 0;
@@ -147,19 +149,18 @@ public class DlgLine extends JDialog {
 			contentPanel.add(lblEndPointCoordinates, gbc_lblEndPointCoordinates);
 		}
 		{
-			JLabel lblXCoordinate = new JLabel("X coordinate:");
+			JLabel lblXCoordinate = new JLabel("X end coordinate:");
 			lblXCoordinate.setForeground(Color.DARK_GRAY);
-			lblXCoordinate.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblXCoordinate.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblXCoordinate = new GridBagConstraints();
 			gbc_lblXCoordinate.insets = new Insets(0, 0, 5, 5);
-			gbc_lblXCoordinate.anchor = GridBagConstraints.WEST;
 			gbc_lblXCoordinate.gridx = 0;
 			gbc_lblXCoordinate.gridy = 5;
 			contentPanel.add(lblXCoordinate, gbc_lblXCoordinate);
 		}
 		{
 			textFieldX2 = new JTextField();
-			textFieldX2.setBackground(UIManager.getColor("info"));
+			textFieldX2.setBackground(new Color(255, 240, 245));
 			GridBagConstraints gbc_textFieldX2 = new GridBagConstraints();
 			gbc_textFieldX2.insets = new Insets(0, 0, 5, 0);
 			gbc_textFieldX2.fill = GridBagConstraints.HORIZONTAL;
@@ -169,19 +170,18 @@ public class DlgLine extends JDialog {
 			textFieldX2.setColumns(10);
 		}
 		{
-			JLabel lblYKoordinata_1 = new JLabel("Y coordinate:");
+			JLabel lblYKoordinata_1 = new JLabel("Y end coordinate:");
 			lblYKoordinata_1.setForeground(Color.DARK_GRAY);
-			lblYKoordinata_1.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblYKoordinata_1.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblYKoordinata_1 = new GridBagConstraints();
 			gbc_lblYKoordinata_1.insets = new Insets(0, 0, 5, 5);
-			gbc_lblYKoordinata_1.anchor = GridBagConstraints.WEST;
 			gbc_lblYKoordinata_1.gridx = 0;
 			gbc_lblYKoordinata_1.gridy = 6;
 			contentPanel.add(lblYKoordinata_1, gbc_lblYKoordinata_1);
 		}
 		{
 			textFieldY2 = new JTextField();
-			textFieldY2.setBackground(UIManager.getColor("info"));
+			textFieldY2.setBackground(new Color(255, 240, 245));
 			GridBagConstraints gbc_textFieldY2 = new GridBagConstraints();
 			gbc_textFieldY2.insets = new Insets(0, 0, 5, 0);
 			gbc_textFieldY2.fill = GridBagConstraints.HORIZONTAL;
@@ -191,27 +191,8 @@ public class DlgLine extends JDialog {
 			textFieldY2.setColumns(10);
 		}
 		{
-			JButton btnColor = new JButton("Color");
-			btnColor.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-
-					color = JColorChooser.showDialog(null, "Choose color", color);
-					if (color == null) {
-						color = Color.BLACK;
-					}
-					btnColor.setBackground(color);
-				}
-			});
-			btnColor.setFont(new Font("Bookman Old Style", Font.PLAIN, 13));
-			GridBagConstraints gbc_btnColor = new GridBagConstraints();
-			gbc_btnColor.gridwidth = 2;
-			gbc_btnColor.gridx = 0;
-			gbc_btnColor.gridy = 7;
-			contentPanel.add(btnColor, gbc_btnColor);
-		}
-		{
 			JPanel buttonPane = new JPanel();
-			buttonPane.setBackground(new Color(250, 235, 215));
+			buttonPane.setBackground(new Color(245, 255, 250));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
@@ -247,14 +228,30 @@ public class DlgLine extends JDialog {
 
 					}
 				});
-				okButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
+				{
+					JButton btnColor = new JButton("Color");
+					buttonPane.add(btnColor);
+					btnColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+					btnColor.addActionListener(new ActionListener() {
+						public void actionPerformed(ActionEvent e) {
+
+							color = JColorChooser.showDialog(null, "Choose color", color);
+							if (color == null) {
+								color = Color.BLACK;
+							}
+							btnColor.setBackground(color);
+						}
+					});
+					btnColor.setFont(new Font("Tahoma", Font.BOLD, 13));
+				}
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 13));
 				okButton.setActionCommand("OK");
 				buttonPane.add(okButton);
 				getRootPane().setDefaultButton(okButton);
 			}
 			{
 				JButton cancelButton = new JButton("Cancel");
-				cancelButton.setFont(new Font("Tahoma", Font.PLAIN, 13));
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 13));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
