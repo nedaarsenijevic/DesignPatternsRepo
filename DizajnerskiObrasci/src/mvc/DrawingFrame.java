@@ -101,7 +101,7 @@ public class DrawingFrame extends JFrame {
 		//POINT BUTTON
 		tglbtnPoint = new JToggleButton("Point");
 		tglbtnPoint.setSelectedIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-point-30.png"));
-		tglbtnPoint.setBackground(new Color(255, 223, 255));
+		tglbtnPoint.setBackground(new Color(240, 240, 240));
 		tglbtnPoint.setForeground(new Color(0, 0, 0));
 		tglbtnPoint.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tglbtnPoint.setSelected(true);
@@ -169,7 +169,9 @@ public class DrawingFrame extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        Color chosenEdgeColor = JColorChooser.showDialog(null, "Choose Edge Color", edgeColor);
 		        if (chosenEdgeColor != null) {
-		            edgeColor = chosenEdgeColor;
+		        	controller.setEdgeColor(chosenEdgeColor);
+		            //edgeColor = chosenEdgeColor;
+		            btnEdgeColor.setBackground(chosenEdgeColor); 
 		        }
 		    }
 		});
@@ -183,15 +185,15 @@ public class DrawingFrame extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        Color chosenFillColor = JColorChooser.showDialog(null, "Choose Fill Color", fillColor);
 		        if (chosenFillColor != null) {
-		            fillColor = chosenFillColor;
+		            //fillColor = chosenFillColor;
+		        	controller.setFillColor(chosenFillColor);
+		            btnFillColor.setBackground(chosenFillColor);  
 		        }
 		    }
 		});
 		tlgbButtonPanel.add(btnFillColor);
 		
-
-		
-						
+	
 ////////////////////////////////////////////////////////////////////////////
 		
 		// RIGHT BUTTONS PANNEL

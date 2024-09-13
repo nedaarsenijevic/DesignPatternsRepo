@@ -199,6 +199,7 @@ public class DlgLine extends JDialog {
 					if (color == null) {
 						color = Color.BLACK;
 					}
+					btnColor.setBackground(color);
 				}
 			});
 			btnColor.setFont(new Font("Bookman Old Style", Font.PLAIN, 13));

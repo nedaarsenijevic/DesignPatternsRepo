@@ -138,6 +138,7 @@ public class DlgHexagonAdapter extends JDialog {
                     if (edgeColor == null) {
                         edgeColor = Color.BLACK;
                     }
+                    btnEdgeColor.setBackground(edgeColor);
                 }
             });
             GridBagConstraints gbc_btnEdgeColor = new GridBagConstraints();
@@ -154,6 +155,7 @@ public class DlgHexagonAdapter extends JDialog {
                     if (fillColor == null) {
                         fillColor = Color.WHITE;
                     }
+                    btnFillColor.setBackground(fillColor);
                 }
             });
             GridBagConstraints gbc_btnFillColor = new GridBagConstraints();

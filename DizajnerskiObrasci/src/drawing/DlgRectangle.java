@@ -189,6 +189,8 @@ public class DlgRectangle extends JDialog {
 							if (fillColor == null) {
 								fillColor = Color.WHITE;
 							}
+							
+							btnFillColor.setBackground(fillColor);
 						}
 					});
 					{
@@ -216,6 +218,8 @@ public class DlgRectangle extends JDialog {
 					if (edgeColor == null) {
 						edgeColor = Color.BLACK;
 					}
+					
+					btnEdgeColor.setBackground(edgeColor);
 				}
 			});
 			btnEdgeColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 14));

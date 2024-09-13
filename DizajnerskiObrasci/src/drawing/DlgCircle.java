@@ -40,6 +40,14 @@ public class DlgCircle extends JDialog {
 
 	private Color edgeColor;
 	private Color fillColor;
+	
+	private JButton btnEdgeColor;
+	private JButton btnFillColor;
+	
+	private Color defaultEdgeColor = Color.BLACK;
+	private Color defaultFillColor = Color.WHITE;
+
+
 
 	private Color color;
 
@@ -65,9 +73,14 @@ public class DlgCircle extends JDialog {
 		setModal(true);
 		setBounds(100, 100, 421, 266);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(new Color(255, 255, 224));
+		contentPanel.setBackground(Color.WHITE);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
+		
+	
+		
+		this.edgeColor = defaultEdgeColor;
+	    this.fillColor = defaultFillColor;
 		{
 			GridBagLayout gbl_contentPanel = new GridBagLayout();
 			gbl_contentPanel.columnWidths = new int[] { 30, 30, 30, 30, 0, 0, 0, 0, 0, 0, 0 };
@@ -79,7 +92,7 @@ public class DlgCircle extends JDialog {
 		{
 			JLabel lblCenterXcoord = new JLabel("Choose X coordinate :");
 			lblCenterXcoord.setForeground(new Color(255, 20, 147));
-			lblCenterXcoord.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 16));
+			lblCenterXcoord.setFont(new Font("Calibri", Font.BOLD, 16));
 			GridBagConstraints gbc_lblCenterXcoord = new GridBagConstraints();
 			gbc_lblCenterXcoord.fill = GridBagConstraints.HORIZONTAL;
 			gbc_lblCenterXcoord.gridwidth = 5;
@@ -104,7 +117,7 @@ public class DlgCircle extends JDialog {
 		{
 			JLabel lblCenterYcoord = new JLabel("Choose Y coordinate :");
 			lblCenterYcoord.setForeground(new Color(255, 20, 147));
-			lblCenterYcoord.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblCenterYcoord.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblCenterYcoord = new GridBagConstraints();
 			gbc_lblCenterYcoord.fill = GridBagConstraints.HORIZONTAL;
 			gbc_lblCenterYcoord.gridwidth = 5;
@@ -131,7 +144,7 @@ public class DlgCircle extends JDialog {
 		{
 			JLabel lblRadius = new JLabel("Set circle radius :\r\n");
 			lblRadius.setForeground(new Color(255, 20, 147));
-			lblRadius.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 18));
+			lblRadius.setFont(new Font("Calibri", Font.BOLD, 18));
 			GridBagConstraints gbc_lblRadius = new GridBagConstraints();
 			gbc_lblRadius.anchor = GridBagConstraints.EAST;
 			gbc_lblRadius.gridwidth = 5;
@@ -144,13 +157,14 @@ public class DlgCircle extends JDialog {
 		btnFillColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 13));
 		btnFillColor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-
-				fillColor = JColorChooser.showDialog(null, "Choose fill color", edgeColor);
-				if (fillColor == null) {
-					fillColor = Color.WHITE;
-				}
-			}
-		});
+                Color newFillColor = JColorChooser.showDialog(null, "Choose fill color", fillColor);
+                if (newFillColor != null) {
+                    fillColor = newFillColor;
+                }
+                
+                btnFillColor.setBackground(newFillColor);
+            }
+        });
 		{
 			textFieldRadius = new JTextField();
 			textFieldRadius.setBackground(new Color(250, 235, 215));
@@ -182,14 +196,14 @@ public class DlgCircle extends JDialog {
 		JButton btnEdgeColor = new JButton("Edge color");
 		btnEdgeColor.setFont(new Font("Baskerville Old Face", Font.PLAIN, 13));
 		btnEdgeColor.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				edgeColor = JColorChooser.showDialog(null, "Choose edge color", Color.BLACK);
-				if (edgeColor == null) {
-					edgeColor = Color.BLACK;
-
-				}
-			}
-		});
+			 public void actionPerformed(ActionEvent e) {
+	                Color newEdgeColor = JColorChooser.showDialog(null, "Choose edge color", edgeColor);
+	                if (newEdgeColor != null) {
+	                    edgeColor = newEdgeColor;
+	                }
+	                btnEdgeColor.setBackground(newEdgeColor);
+	            }
+	        });
 		GridBagConstraints gbc_btnEdgeColor = new GridBagConstraints();
 		gbc_btnEdgeColor.insets = new Insets(0, 0, 0, 5);
 		gbc_btnEdgeColor.gridx = 7;
@@ -197,15 +211,15 @@ public class DlgCircle extends JDialog {
 		contentPanel.add(btnEdgeColor, gbc_btnEdgeColor);
 		{
 			JLabel lblCircle = new JLabel("CIRCLE");
-			lblCircle.setBackground(new Color(255, 255, 224));
+			lblCircle.setBackground(Color.WHITE);
 			lblCircle.setForeground(new Color(255, 20, 147));
 			lblCircle.setHorizontalAlignment(SwingConstants.CENTER);
-			lblCircle.setFont(new Font("Times New Roman", Font.BOLD | Font.ITALIC, 24));
+			lblCircle.setFont(new Font("Calibri", Font.BOLD, 24));
 			getContentPane().add(lblCircle, BorderLayout.NORTH);
 		}
 		{
 			JPanel buttonPane = new JPanel();
-			buttonPane.setBackground(new Color(255, 255, 224));
+			buttonPane.setBackground(Color.WHITE);
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{

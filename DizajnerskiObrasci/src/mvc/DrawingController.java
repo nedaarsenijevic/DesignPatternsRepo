@@ -8,6 +8,14 @@ import java.util.Iterator;
 
 import javax.swing.JOptionPane;
 
+import command.AddShapeCmd;
+import command.Command;
+import command.RemoveShapeCmd;
+import command.UpdateCircleCmd;
+import command.UpdateLineCmd;
+import command.UpdatePointCmd;
+import command.UpdateRectCmd;
+import command.UpdateDonutCmd;
 import drawing.DlgCircle;
 import drawing.DlgDonut;
 import drawing.DlgHexagonAdapter;
@@ -16,6 +24,7 @@ import drawing.DlgPoint;
 import drawing.DlgRectangle;
 import geometry.Circle;
 import geometry.Donut;
+import geometry.HexagonAdapter;
 import geometry.Line;
 import geometry.Point;
 import geometry.Rectangle;
@@ -29,8 +38,8 @@ public class DrawingController {
 	ArrayList<Shape> selectedShapes = new ArrayList<>();
 
 	private Point startPoint;
-	private Color edgeColor;
-	private Color fillColor;
+	private Color edgeColor = Color.BLACK; 
+	private Color fillColor = Color.WHITE; 
 
 	public DrawingController(DrawingModel model, DrawingFrame frame) {
 		this.model = model;
@@ -38,20 +47,25 @@ public class DrawingController {
 	}
 
 	public void delete(ActionEvent e) {
-		if (!model.getShapes().isEmpty()) {
-			if (JOptionPane.showConfirmDialog(null, "Do you really want to delete selected object?", "Yes",
-					JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == 0) {
-				model.getShapes().removeAll(selectedShapes);
-				selectedShapes.clear();
-				frame.repaint();
-			}
-			else 
-			{
-				JOptionPane.showMessageDialog(null, "No Shapes selected", "Error", JOptionPane.ERROR_MESSAGE);
-			}
-		}
-	}
+	    if (!model.getShapes().isEmpty()) {
+	        if (JOptionPane.showConfirmDialog(null, "Do you really want to delete the selected object?", "Yes",
+	                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == 0) {
 
+	            for (Shape shape : selectedShapes) {
+	                RemoveShapeCmd removeShapeCmd = new RemoveShapeCmd(shape, model);
+	                removeShapeCmd.execute();
+	            }
+
+	            selectedShapes.clear();
+	            frame.repaint();
+	        } else {
+	            JOptionPane.showMessageDialog(null, "No Shapes selected", "Error", JOptionPane.ERROR_MESSAGE);
+	        }
+	    } else {
+	        JOptionPane.showMessageDialog(null, "No Shapes selected", "Error", JOptionPane.ERROR_MESSAGE);
+	    }
+	}
+	
 	public void mouseClicked(MouseEvent e) {
 		
 		Point clickPosition = new Point(e.getX(), e.getY());
@@ -80,14 +94,13 @@ public class DrawingController {
 		    
 		    if (!shapeSelected) {
 		        for (Shape shape : model.getShapes()) {
-		            shape.setSelected(false); // deselectuj oblik
+		            shape.setSelected(false); 
 		        }
 		        selectedShapes.clear(); 
 		        System.out.println("All shapes deselected.");
 		    }
 		}
-
-	   
+		
 	 		
 		if (frame.getTglbtnCircle().isSelected()) {
 			DlgCircle dlgCircle = new DlgCircle();
@@ -96,7 +109,10 @@ public class DrawingController {
 			dlgCircle.setVisible(true);
 
 			if (dlgCircle.getCircle() != null) {
-				model.add(dlgCircle.getCircle());
+				Circle circle = dlgCircle.getCircle();
+				AddShapeCmd addCircle = new AddShapeCmd(circle, model);
+				addCircle.execute();
+				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 			}
 			return;
@@ -110,7 +126,10 @@ public class DrawingController {
 			dlgDonut.setVisible(true);
 
 			if (dlgDonut.getDonut() != null) {
-				model.add(dlgDonut.getDonut());
+				Donut donut = dlgDonut.getDonut();
+				AddShapeCmd addDonut = new AddShapeCmd(donut, model);
+				addDonut.execute();
+				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 
 			}
@@ -126,7 +145,10 @@ public class DrawingController {
 			dlgRectangle.setVisible(true);
 
 			if (dlgRectangle.getRectangle() != null) {
-				model.add(dlgRectangle.getRectangle());
+				Rectangle rectangle = dlgRectangle.getRectangle();
+				AddShapeCmd addRect = new AddShapeCmd(rectangle, model);
+				addRect.execute();
+				//model.add(dlgRectangle.getRectangle());
 				frame.getView().repaint();
 			}
 			return;
@@ -139,8 +161,11 @@ public class DrawingController {
 			dlgHexagonAdapter.setVisible(true);
 			
 			 if (dlgHexagonAdapter.getHexagon() != null) {
-			        model.add(dlgHexagonAdapter.getHexagon());
-			        frame.getView().repaint();
+				 HexagonAdapter hexagon = dlgHexagonAdapter.getHexagon();
+				 AddShapeCmd addHexa = new AddShapeCmd(hexagon, model);
+				 addHexa.execute();
+				    //model.add(dlgHexagonAdapter.getHexagon());
+				    frame.getView().repaint();
 			    }
 			    return;
 		}
@@ -152,7 +177,10 @@ public class DrawingController {
 			dlgPoint.setVisible(true);
 
 			if (dlgPoint.getPoint() != null) {
-				model.add(dlgPoint.getPoint());
+				Point point = dlgPoint.getPoint();
+				AddShapeCmd addPoint = new AddShapeCmd(point, model);
+				addPoint.execute();
+				//model.add(dlgPoint.getPoint());
 				frame.repaint();
 			}
 			return;
@@ -208,77 +236,87 @@ public class DrawingController {
 
 	        if (dlgPoint.getPoint() != null) 
 	        {
-	            ((Point) shape).setX(dlgPoint.getPoint().getX());
-	            ((Point) shape).setY(dlgPoint.getPoint().getY());
-	            shape.setColor(dlgPoint.getPoint().getColor());
+	        	Point point = (Point) shape;	
+	        	Point newPoint = new Point(dlgPoint.getPoint().getX(), dlgPoint.getPoint().getY());
+	        	UpdatePointCmd updatePoint = new UpdatePointCmd(point, newPoint);
+	        	updatePoint.execute();
+	        	frame.getView().repaint();
+//	            ((Point) shape).setX(dlgPoint.getPoint().getX());
+//	            ((Point) shape).setY(dlgPoint.getPoint().getY());
+//	            shape.setColor(dlgPoint.getPoint().getColor());
 	        }
 	    } 
 	    else if (shape instanceof Line) {
-	        DlgLine dlgLine = new DlgLine();
+	    	
+	    	DlgLine dlgLine = new DlgLine();
 	        dlgLine.setLine(((Line) shape).getStartPoint(), ((Line) shape).getEndPoint());
-	        dlgLine.setVisible(true);
-	        Line line = dlgLine.getLine();
+	        dlgLine.setVisible(true);            
+	        Line newLine = dlgLine.getLine();
 
-	        if (line != null) {
-	            ((Line) shape).setStartPoint(line.getStartPoint());
-	            ((Line) shape).setEndPoint(line.getEndPoint());
-	            shape.setColor(line.getColor());
+	        if (newLine != null) {
+	            if (newLine.getStartPoint() != null && newLine.getEndPoint() != null) {
+	                UpdateLineCmd updateLineCmd = new UpdateLineCmd((Line) shape, newLine);
+	                updateLineCmd.execute();
+	                // Ovdje možete dodati updateLineCmd u listu komandi ako imate undo/redo funkcionalnost
+	            } else {
+	                System.err.println("New Line points are not properly initialized.");
+	            }
 	        }
 	        } else if (shape instanceof Rectangle) 
 	        {
-	        DlgRectangle dlgRectangle = new DlgRectangle();
-	        dlgRectangle.setRectangle((Rectangle) shape);
-	        dlgRectangle.setVisible(true);
-	        Rectangle rect = dlgRectangle.getRectangle();
+	            DlgRectangle dlgRectangle = new DlgRectangle();
+	            dlgRectangle.setRectangle((Rectangle) shape);  
+	            dlgRectangle.setVisible(true);
+	            
+	            Rectangle updatedRect = dlgRectangle.getRectangle();
 
-	        if (rect != null) {
-	            ((Rectangle) shape).setUpperLeft(rect.getUpperLeft());
-	            ((Rectangle) shape).setWidth(rect.getWidth());
-	            ((Rectangle) shape).setHeight(rect.getHeight());
-	            shape.setColor(rect.getColor());
-	            ((Rectangle) shape).setFillColor(rect.getFillColor());
-	        }
-	        } else if (shape instanceof Donut) 
-	        {
+	        if (updatedRect != null) {
+	        	   UpdateRectCmd updateRectCmd = new UpdateRectCmd((Rectangle) shape, updatedRect);
+	               updateRectCmd.execute(); 
+	               frame.getView().repaint(); }	
+	        } 
+	        
+	        else if (shape instanceof Donut) {
 	        DlgDonut dlgDonut = new DlgDonut();
 	        dlgDonut.setDonut((Donut) shape);
 	        dlgDonut.setVisible(true);
-	        Donut donut = dlgDonut.getDonut();
+	        Donut updatedDonut = dlgDonut.getDonut();
 
-	        if (donut != null) 
+	        if (updatedDonut != null) 
 	        {
-	            ((Donut) shape).setCenter(donut.getCenter());
-	            try {
-	                ((Donut) shape).setRadius(donut.getRadius());
-	            } catch (Exception e1) {
-	                e1.printStackTrace();
-	            }
-	            ((Donut) shape).setInnerRadius(donut.getInnerRadius());
-	            shape.setColor(donut.getColor());
-	            ((Donut) shape).setFillColor(donut.getFillColor());
-	        }
+	        	try {
+	        		
+	        		UpdateDonutCmd updateDonutCmd = new UpdateDonutCmd((Donut) shape, updatedDonut);
+	        		updateDonutCmd.execute();
+	        		frame.getView().repaint();
+	        		
+	        	} catch (Exception e) {
+	        		 System.out.println("Error updating donut: " + e.getMessage());
+	        		 e.printStackTrace();
+	        	}      	
 	        } else if (shape instanceof Circle) 
 	        {
 	        DlgCircle dlgCircle = new DlgCircle();
 	        dlgCircle.setCircle((Circle) shape);
 	        dlgCircle.setVisible(true);
-	        Circle circle = dlgCircle.getCircle();
+	       
+	        Circle updatedCircle = dlgCircle.getCircle();
 
-	        if (circle != null) 
+	        if (updatedCircle != null) 
 	        {
-	            ((Circle) shape).setCenter(circle.getCenter());
 	            try {
-	                ((Circle) shape).setRadius(circle.getRadius());
+	                UpdateCircleCmd updateCircle = new UpdateCircleCmd((Circle) shape, updatedCircle);
+	                updateCircle.execute();
+	                frame.getView().repaint();
 	            } catch (Exception e1) {
-	                e1.printStackTrace();
+	            	System.out.println("Error updating circle: " + e1.getMessage());
+	        		 e1.printStackTrace();
 	            }
-	            shape.setColor(circle.getColor());
-	            ((Circle) shape).setFillColor(circle.getFillColor());
 	        }
 	    }
-
-	    frame.getView().repaint();
-	}
+}
+	 frame.getView().repaint();   
+}
 	
 	public Shape getSelectedShape() {
 		return selectedShape;
@@ -296,6 +334,22 @@ public class DrawingController {
 		this.selectedShapes = selectedShapes;
 	}
 	
+	public void setEdgeColor(Color color) {
+	    this.edgeColor = color;
+	}
+
+	public void setFillColor(Color color) {
+	    this.fillColor = color;
+	}
+
+	public Color getEdgeColor() {
+	    return edgeColor;
+	}
+
+	public Color getFillColor() {
+	    return fillColor;
+	}
+
 	
 
 	

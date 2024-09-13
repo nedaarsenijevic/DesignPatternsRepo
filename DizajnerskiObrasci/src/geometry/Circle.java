@@ -89,17 +89,35 @@ public class Circle extends ShapeSurface {
 	
 	@Override
 	public void draw(Graphics g) {
-		g.setColor(Color.BLACK);
-		g.drawOval(center.getX() - radius, center.getY() - radius, radius*2,  radius*2);
-		this.fill(g);
-		if(isSelected()) {
-			g.setColor(Color.BLUE);
-			g.drawRect(center.getX() -2, center.getY()-2, 4, 4);
-			g.drawRect(center.getX() -2, center.getY()-radius-2, 4, 4);
-			g.drawRect(center.getX() -2, center.getY()+radius-2, 4, 4);
-			g.drawRect(center.getX()+radius -2, center.getY()-2, 4, 4);
-			g.drawRect(center.getX()-radius -2, center.getY()-2, 4, 4);
-		}
+		// Postavite boju ivice kruga
+	    g.setColor(color != null ? color : Color.BLACK); // Ako nije postavljena boja ivice, koristi crnu
+	    g.drawOval(center.getX() - radius, center.getY() - radius, radius * 2, radius * 2);
+
+	    // Popunjavanje kruga
+	    this.fill(g); // Ova metoda treba da koristi fillColor
+	    g.setColor(fillColor != null ? fillColor : Color.WHITE); // Ako nije postavljena boja popunjavanja, koristi belu
+	    g.fillOval(center.getX() - radius, center.getY() - radius, radius * 2, radius * 2);
+
+	    // Crtanje selektorskih kvadrata
+	    if (isSelected()) {
+	        g.setColor(Color.BLUE);
+	        g.drawRect(center.getX() - 2, center.getY() - 2, 4, 4);
+	        g.drawRect(center.getX() - 2, center.getY() - radius - 2, 4, 4);
+	        g.drawRect(center.getX() - 2, center.getY() + radius - 2, 4, 4);
+	        g.drawRect(center.getX() + radius - 2, center.getY() - 2, 4, 4);
+	        g.drawRect(center.getX() - radius - 2, center.getY() - 2, 4, 4);
+	    }
+//		g.setColor(Color.BLACK);
+//		g.drawOval(center.getX() - radius, center.getY() - radius, radius*2,  radius*2);
+//		this.fill(g);
+//		if(isSelected()) {
+//			g.setColor(Color.BLUE);
+//			g.drawRect(center.getX() -2, center.getY()-2, 4, 4);
+//			g.drawRect(center.getX() -2, center.getY()-radius-2, 4, 4);
+//			g.drawRect(center.getX() -2, center.getY()+radius-2, 4, 4);
+//			g.drawRect(center.getX()+radius -2, center.getY()-2, 4, 4);
+//			g.drawRect(center.getX()-radius -2, center.getY()-2, 4, 4);
+//		}
 	}
 
 	

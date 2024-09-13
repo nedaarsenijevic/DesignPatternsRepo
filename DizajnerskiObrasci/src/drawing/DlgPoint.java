@@ -149,6 +149,7 @@ public class DlgPoint extends JDialog {
 					if (color == null) {
 						color = Color.BLACK;
 					}
+					btnColor.setBackground(color);
 				}
 			});
 			GridBagConstraints gbc_btnColor = new GridBagConstraints();

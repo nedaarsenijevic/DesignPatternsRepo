@@ -194,6 +194,7 @@ public class DlgDonut extends JDialog {
 						if (edgeColor == null) {
 							edgeColor = Color.BLACK;
 						}
+						btnEdgeColor.setBackground(edgeColor);
 					}
 				});
 				JButton btnFillColor = new JButton("Fill color");
@@ -214,6 +215,7 @@ public class DlgDonut extends JDialog {
 						if (fillColor == null) {
 							fillColor = Color.BLACK;
 						}
+					    btnFillColor.setBackground(fillColor);
 					}
 				});
 				GridBagConstraints gbc_btnFillColor = new GridBagConstraints();
