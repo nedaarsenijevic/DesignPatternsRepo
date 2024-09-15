@@ -36,7 +36,7 @@ public class DrawingController {
 	DrawingFrame frame;
 	Shape selectedShape;
 	ArrayList<Shape> selectedShapes = new ArrayList<>();
-
+	
 	private Point startPoint;
 	private Color edgeColor = Color.BLACK; 
 	private Color fillColor = Color.WHITE; 

@@ -70,6 +70,7 @@ public class DrawingFrame extends JFrame {
 	private JLabel lblNewLabel;
 	private JLabel lblNewLabel_1;
 	private JLabel lblShapesSection_1;
+	private JLabel lblNewLabel_2;
 
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -167,7 +168,7 @@ public class DrawingFrame extends JFrame {
 
 		// EDGE COLOR BUTTON
 		JButton btnEdgeColor = new JButton("Edge Color");
-		btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+		btnEdgeColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\ICONS\\colour 16.png"));
 		btnEdgeColor.setFont(new Font("Corbel", Font.BOLD, 14));
 		btnEdgeColor.setBackground(Color.WHITE);
 		btnEdgeColor.addActionListener(new ActionListener() {
@@ -184,7 +185,7 @@ public class DrawingFrame extends JFrame {
 
 		// FILL COLOR BUTTON
 		JButton btnFillColor = new JButton("Fill Color");
-		btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\colour 16.png"));
+		btnFillColor.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\ICONS\\colour 16.png"));
 		btnFillColor.setFont(new Font("Corbel", Font.BOLD, 14));
 		btnFillColor.setBackground(Color.WHITE);
 		btnFillColor.addActionListener(new ActionListener() {
@@ -251,6 +252,9 @@ public class DrawingFrame extends JFrame {
 			}
 		});
 		buttonPanel.add(btnModify);
+		
+		lblNewLabel_2 = new JLabel("New label");
+		buttonPanel.add(lblNewLabel_2);
 
 		view.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
