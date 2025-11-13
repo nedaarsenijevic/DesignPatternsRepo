@@ -11,7 +11,7 @@ public class Application {
 		frame.getView().setModel(model);
 		DrawingController controller = new DrawingController(model, frame);
 		frame.setController(controller);
-		//frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		//frame.setExtendedState(JFramae.MAXIMIZED_BOTH);
 		frame.setVisible(true);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 

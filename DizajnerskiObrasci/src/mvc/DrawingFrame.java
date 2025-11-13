@@ -87,44 +87,31 @@ public class DrawingFrame extends JFrame {
 		contentPane.add(view, BorderLayout.SOUTH);
 
 		// LEFT BUTTONS PANNEL
-		JPanel tlgbButtonPanel = new JPanel();
-		tlgbButtonPanel.setBackground(new Color(255, 240, 245));
-		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
-		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
-		
-		JLabel lblShapesSection = new JLabel("SHAPES");
-		
-		lblShapesSection.setIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\shapes64.png"));
-		lblShapesSection.setFont(new Font("Calibri", Font.BOLD, 18));
-		lblShapesSection.setForeground(new Color(0, 0, 0));
-		lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
-		tlgbButtonPanel.add(lblShapesSection);
+			JPanel tlgbButtonPanel = new JPanel();
+			tlgbButtonPanel.setBackground(new Color(255, 240, 245));
+			tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
+			contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
+			tlgbButtonPanel.setPreferredSize(new java.awt.Dimension(180, getHeight()));
+			
+			JLabel lblShapesSection = new JLabel("SHAPES");
+			
+			lblShapesSection.setFont(new Font("Calibri", Font.BOLD, 18));
+			lblShapesSection.setForeground(new Color(0, 0, 0));
+			lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
+			tlgbButtonPanel.add(lblShapesSection);
 		
 		//POINT BUTTON
-		tglbtnPoint = new JToggleButton("Point");
-		tglbtnPoint.setSelectedIcon(new ImageIcon("C:\\Users\\Win10\\Desktop\\icons8-point-30.png"));
-		tglbtnPoint.setBackground(Color.WHITE);
-		tglbtnPoint.setForeground(new Color(0, 0, 0));
-		tglbtnPoint.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnPoint.setSelected(true);
+		tglbtnPoint = new CustomToggleButton("Point");
 		tlgbButtonPanel.add(tglbtnPoint);
 		btngroupShape.add(tglbtnPoint);
 		
 		//LINE BUTTON
-		tglbtnLine = new JToggleButton("Line");
-		tglbtnLine.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\line-chart.png"));
-		tglbtnLine.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnLine.setForeground(new Color(0, 0, 0));
-		tglbtnLine.setBackground(Color.WHITE);
+		tglbtnLine = new CustomToggleButton("Line");
 		tlgbButtonPanel.add(tglbtnLine);
 		btngroupShape.add(tglbtnLine);
 	
 		//RECTANGLE BUTTON
-		tglbtnRectangle = new JToggleButton("Rectangle");
-		tglbtnRectangle.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\frame.png"));
-		tglbtnRectangle.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnRectangle.setForeground(new Color(0, 0, 0));
-		tglbtnRectangle.setBackground(Color.WHITE);	
+		tglbtnRectangle = new CustomToggleButton("Rectangle");
 		tlgbButtonPanel.add(tglbtnRectangle);
 		btngroupShape.add(tglbtnRectangle);
 	
@@ -261,6 +248,9 @@ public class DrawingFrame extends JFrame {
 				controller.mouseClicked(e);
 			}
 		});
+		
+		//controller = new DrawingController(new DrawingModel(), this);
+
 	}
 
 	public DrawingView getView() {
