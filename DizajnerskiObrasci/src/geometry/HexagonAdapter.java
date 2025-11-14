@@ -138,14 +138,22 @@ public class HexagonAdapter extends Shape {
 		
 	}
 	
-	public boolean equals(Object obj) {
-		if (obj instanceof HexagonAdapter) {
-			HexagonAdapter hex = (HexagonAdapter) obj;
-			if(hex.getHexa_center().equals(hexa_center) && hex.hexa_radius == hexa_radius);
-	}
-		return false;
-	}
+	/*
+	 * public boolean equals(Object obj) { if (obj instanceof HexagonAdapter) {
+	 * HexagonAdapter hex = (HexagonAdapter) obj;
+	 * if(hex.getHexa_center().equals(hexa_center) && hex.hexa_radius ==
+	 * hexa_radius); } return false; }
+	 */
 	
+	@Override
+	public boolean equals(Object obj) {
+	    if (obj instanceof HexagonAdapter) {
+	        HexagonAdapter hex = (HexagonAdapter) obj;
+	        return hex.getHexa_center().equals(this.hexa_center)
+	            && hex.getHexa_radius() == this.hexa_radius;
+	    }
+	    return false;
+	}
 	
 	
 }

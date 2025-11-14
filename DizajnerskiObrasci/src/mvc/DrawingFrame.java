@@ -1,5 +1,6 @@
 package mvc;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
@@ -48,6 +49,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.SystemColor;
 import java.awt.Component;
+import java.awt.Dimension;
 
 public class DrawingFrame extends JFrame {
 	
@@ -84,63 +86,59 @@ public class DrawingFrame extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 
-		contentPane.add(view, BorderLayout.SOUTH);
+		contentPane.add(view, BorderLayout.CENTER);
 
 		// LEFT BUTTONS PANNEL
-			JPanel tlgbButtonPanel = new JPanel();
-			tlgbButtonPanel.setBackground(new Color(255, 240, 245));
-			tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
-			contentPane.add(tlgbButtonPanel, BorderLayout.WEST);
-			tlgbButtonPanel.setPreferredSize(new java.awt.Dimension(180, getHeight()));
-			
-			JLabel lblShapesSection = new JLabel("SHAPES");
-			
-			lblShapesSection.setFont(new Font("Calibri", Font.BOLD, 18));
-			lblShapesSection.setForeground(new Color(0, 0, 0));
-			lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
-			tlgbButtonPanel.add(lblShapesSection);
+		JPanel tlgbButtonPanel = new JPanel();
+		tlgbButtonPanel.setBackground(new Color(245, 240, 230));
+		tlgbButtonPanel.setLayout(new BoxLayout(tlgbButtonPanel, BoxLayout.Y_AXIS));
+		contentPane.add(tlgbButtonPanel, BorderLayout.WEST);			
+		tlgbButtonPanel.setPreferredSize(new java.awt.Dimension(140, getHeight()));
+		JLabel lblShapesSection = new JLabel("SHAPES");
+		
+		lblShapesSection.setFont(new Font("Calibri", Font.BOLD, 18));
+		lblShapesSection.setForeground(new Color(0, 0, 0));
+		lblShapesSection.setHorizontalAlignment(SwingConstants.CENTER);
+		tlgbButtonPanel.add(lblShapesSection);
 		
 		//POINT BUTTON
 		tglbtnPoint = new CustomToggleButton("Point");
 		tlgbButtonPanel.add(tglbtnPoint);
 		btngroupShape.add(tglbtnPoint);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
+
 		
 		//LINE BUTTON
 		tglbtnLine = new CustomToggleButton("Line");
 		tlgbButtonPanel.add(tglbtnLine);
 		btngroupShape.add(tglbtnLine);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
 	
 		//RECTANGLE BUTTON
 		tglbtnRectangle = new CustomToggleButton("Rectangle");
 		tlgbButtonPanel.add(tglbtnRectangle);
 		btngroupShape.add(tglbtnRectangle);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
 	
 		//CIRCLE BUTTON
-		tglbtnCircle = new JToggleButton("Circle");
-		tglbtnCircle.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\rec (1).png"));
-		tglbtnCircle.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnCircle.setForeground(new Color(0, 0, 0));
-		tglbtnCircle.setBackground(Color.WHITE);
+		tglbtnCircle = new CustomToggleButton("Circle");
 		tlgbButtonPanel.add(tglbtnCircle);
 		btngroupShape.add(tglbtnCircle);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
+
 	
 		//DONUT BUTTON
-		tglbtnDonut = new JToggleButton("Donut");
-		tglbtnDonut.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\donut (1).png"));
-		tglbtnDonut.setForeground(new Color(0, 0, 0));
-		tglbtnDonut.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnDonut.setBackground(Color.WHITE);
+		tglbtnDonut = new CustomToggleButton("Donut");
 		tlgbButtonPanel.add(tglbtnDonut);
 		btngroupShape.add(tglbtnDonut);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
 		
 		//HEXAGON BUTTON
-		tglbtnHexagon = new JToggleButton("Hexagon");
-		tglbtnHexagon.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\hexagons.png"));
-		tglbtnHexagon.setForeground(new Color(0,0,0));
-		tglbtnHexagon.setFont(new Font("Corbel", Font.BOLD, 14));
-		tglbtnHexagon.setBackground(Color.WHITE);
+		tglbtnHexagon = new CustomToggleButton("Hexagon");
 		tlgbButtonPanel.add(tglbtnHexagon);
 		btngroupShape.add(tglbtnHexagon);
+		tlgbButtonPanel.add(Box.createVerticalStrut(5));
+
 		
 		lblNewLabel_1 = new JLabel("");
 		tlgbButtonPanel.add(lblNewLabel_1);

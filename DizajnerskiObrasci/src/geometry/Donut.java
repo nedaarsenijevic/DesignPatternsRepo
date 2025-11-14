@@ -2,6 +2,9 @@ package geometry;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
 
 public class Donut extends Circle { //extends je kljucna rec jer nasledjuje iz klase circle
 	
@@ -77,10 +80,28 @@ public class Donut extends Circle { //extends je kljucna rec jer nasledjuje iz k
 	}
 	
 	public void draw(Graphics g) {
-		super.draw(g); //spoljasnji krug
+		//super.draw(g); //spoljasnji krug
+		g.setColor(color);
+		
+		//Spoljna ivica
+		g.drawOval(
+		    getCenter().getX() - getRadius(),
+		    getCenter().getY() - getRadius(),
+		    getRadius() * 2,
+		    getRadius() * 2
+		);
+		
+		//Unutrasnji deo
+		g.drawOval(
+			    getCenter().getX() - innerRadius,
+			    getCenter().getY() - innerRadius,
+			    innerRadius * 2,
+			    innerRadius * 2
+		);
+		
 		this.fill(g);
-		g.setColor(Color.BLACK);
-		g.drawOval(getCenter().getX() - innerRadius, getCenter().getY() - innerRadius, innerRadius*2, innerRadius*2);
+		//g.setColor(Color.BLACK);
+		//g.drawOval(getCenter().getX() - innerRadius, getCenter().getY() - innerRadius, innerRadius*2, innerRadius*2);
 		//unutrasnji krug
 		
 		if(isSelected()) {
@@ -103,11 +124,32 @@ public class Donut extends Circle { //extends je kljucna rec jer nasledjuje iz k
 
 	
 	public void fill(Graphics g) {
-		g.setColor(this.fillColor);
-		super.fill(g);
-		g.setColor(Color.WHITE);
-		g.fillOval(getCenter().getX() - this.innerRadius, getCenter().getY() - this.innerRadius, this.innerRadius * 2,
-				this.innerRadius * 2);
+		/*
+		 * g.setColor(this.fillColor); super.fill(g); g.setColor(Color.WHITE);
+		 * g.fillOval(getCenter().getX() - this.innerRadius, getCenter().getY() -
+		 * this.innerRadius, this.innerRadius * 2, this.innerRadius * 2);
+		 */
+		Graphics2D g2d = (Graphics2D) g;
+		Ellipse2D outer = new Ellipse2D.Double(
+			    getCenter().getX() - getRadius(),
+			    getCenter().getY() - getRadius(),
+			    getRadius() * 2,
+			    getRadius() * 2
+			);
+		
+		Ellipse2D inner = new Ellipse2D.Double(
+			    getCenter().getX() - innerRadius,
+			    getCenter().getY() - innerRadius,
+			    innerRadius * 2,
+			    innerRadius * 2
+			);
+		Area donutArea = new Area(outer);
+		donutArea.subtract(new Area(inner));
+		
+		g2d.setColor(fillColor);
+		g2d.fill(donutArea);
+
+
 	}
 
 
