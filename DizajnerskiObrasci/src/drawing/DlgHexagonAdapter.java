@@ -16,15 +16,10 @@ public class DlgHexagonAdapter extends JDialog {
     private JTextField textFieldXCenter;
     private JTextField textFieldYCenter;
     private JTextField textFieldRadius;
-    private Color edgeColor = Color.BLACK;
-    private Color fillColor = Color.WHITE;
+    private Color edgeColor;
+    private Color fillColor;
     private HexagonAdapter hexagonAdapter = null;
-    
-    
-    
-    /**
-     * Launch the application.
-     */
+            
     public static void main(String[] args) {
         try {
             DlgHexagonAdapter dlgHexagonAdapter = new DlgHexagonAdapter();
@@ -35,9 +30,6 @@ public class DlgHexagonAdapter extends JDialog {
         }
     }
 
-    /**
-     * Create the dialog.
-     */
     public DlgHexagonAdapter() {
         setTitle("Hexagon");
         setResizable(false);
@@ -234,6 +226,17 @@ public class DlgHexagonAdapter extends JDialog {
 		this.edgeColor = edgeColor;
 		this.fillColor = fillColor;
 	}
+    
+	public void setHexagon(HexagonAdapter h)
+	{
+		textFieldXCenter.setText("" + h.getHexa_center().getX());
+	    textFieldYCenter.setText("" + h.getHexa_center().getY());
+	    textFieldRadius.setText("" + h.getHexa_radius());
+
+	    this.edgeColor = h.getEdgeColor();
+	    this.fillColor = h.getFillColor();	
+	}
+
     
    
 }

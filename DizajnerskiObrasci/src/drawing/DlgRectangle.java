@@ -339,5 +339,6 @@ public class DlgRectangle extends JDialog {
 		this.edgeColor = edgeColor;
 		this.fillColor = fillColor;
 	}
+	
 
 }

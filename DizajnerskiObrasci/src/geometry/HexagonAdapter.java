@@ -23,12 +23,13 @@ public class HexagonAdapter extends Shape {
 	}
 	
 	
-
-
 	public HexagonAdapter(Point hexa_center, int hexa_radius, Color edgeColor, Color fillColor) 
 	{
 		this.edgeColor = edgeColor;
 		this.fillColor = fillColor;
+		
+		this.hexa_center = hexa_center;
+		this.hexa_radius = hexa_radius;
 		
 		this.hexagon = new Hexagon(hexa_center.getX(), hexa_center.getY(), hexa_radius);
 		this.hexagon.setBorderColor(edgeColor);
@@ -84,6 +85,7 @@ public class HexagonAdapter extends Shape {
 
 	public void setEdgeColor(Color edgeColor) {
 		this.edgeColor = edgeColor;
+	    this.hexagon.setBorderColor(edgeColor);
 	}
 
 
@@ -94,7 +96,27 @@ public class HexagonAdapter extends Shape {
 
 	public void setFillColor(Color fillColor) {
 		this.fillColor = fillColor;
+	    this.hexagon.setAreaColor(fillColor);
+
 	}
+	
+//naknadno dodate metode
+	public void setX(int x) {
+	    hexa_center.setX(x);
+	    hexagon.setX(x);
+	}
+
+	public void setY(int y) {
+	    hexa_center.setY(y);
+	    hexagon.setY(y);
+	}
+
+	public void setR(int r) {
+	    hexa_radius = r;
+	    hexagon.setR(r);
+	}
+
+
 
 
 	@Override

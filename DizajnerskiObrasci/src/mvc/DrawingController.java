@@ -16,6 +16,7 @@ import command.UpdateLineCmd;
 import command.UpdatePointCmd;
 import command.UpdateRectCmd;
 import command.UpdateDonutCmd;
+import command.UpdateHexCmd;
 import drawing.DlgCircle;
 import drawing.DlgDonut;
 import drawing.DlgHexagonAdapter;
@@ -257,12 +258,12 @@ public class DrawingController {
 	            if (newLine.getStartPoint() != null && newLine.getEndPoint() != null) {
 	                UpdateLineCmd updateLineCmd = new UpdateLineCmd((Line) shape, newLine);
 	                updateLineCmd.execute();
-	                // Ovdje možete dodati updateLineCmd u listu komandi ako imate undo/redo funkcionalnost
 	            } else {
 	                System.err.println("New Line points are not properly initialized.");
 	            }
 	        }
-	        } else if (shape instanceof Rectangle) 
+	        } 
+	    	else if (shape instanceof Rectangle) 
 	        {
 	            DlgRectangle dlgRectangle = new DlgRectangle();
 	            dlgRectangle.setRectangle((Rectangle) shape);  
@@ -274,6 +275,22 @@ public class DrawingController {
 	        	   UpdateRectCmd updateRectCmd = new UpdateRectCmd((Rectangle) shape, updatedRect);
 	               updateRectCmd.execute(); 
 	               frame.getView().repaint(); }	
+	        } 
+	    
+
+	    	else if (shape instanceof HexagonAdapter) 
+	        {
+	    		DlgHexagonAdapter dlgHexa = new DlgHexagonAdapter();
+	    	    dlgHexa.setHexagon((HexagonAdapter) shape);
+	    	    dlgHexa.setVisible(true);
+
+	    	    HexagonAdapter updatedHexa = dlgHexa.getHexagon();
+
+	    	    if (updatedHexa != null) {
+	    	    	UpdateHexCmd updateHexCmd = new UpdateHexCmd((HexagonAdapter) shape, updatedHexa);
+	    	        updateHexCmd.execute();
+	    	        frame.getView().repaint();
+	    	    }
 	        } 
 	        
 	        else if (shape instanceof Donut) {

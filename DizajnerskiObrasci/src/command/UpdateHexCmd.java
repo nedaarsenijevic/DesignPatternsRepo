@@ -17,7 +17,6 @@ public class UpdateHexCmd implements Command{
 
 	@Override
 	public void execute() {
-		// TODO Auto-generated method stub
 		tempHexa = new HexagonAdapter(
 		new Point(hexagon.getHexa_center().getX(), hexagon.getHexa_center().getY()),
 		hexagon.getHexa_radius(),
@@ -27,7 +26,7 @@ public class UpdateHexCmd implements Command{
 		
 		hexagon.getHexa_center().setX(newHexa.getHexa_center().getX());
 		hexagon.getHexa_center().setY(newHexa.getHexa_center().getY());
-		hexagon.setHexa_radius(newHexa.getHexa_radius());
+		hexagon.setR(newHexa.getHexa_radius());
 		hexagon.setEdgeColor(newHexa.getEdgeColor());
 		hexagon.setFillColor(newHexa.getFillColor());
 		
