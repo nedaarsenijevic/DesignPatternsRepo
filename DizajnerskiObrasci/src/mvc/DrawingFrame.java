@@ -265,7 +265,11 @@ public class DrawingFrame extends JFrame implements SelectionStateListener {
 
 	public void setController(DrawingController controller) {
 		this.controller = controller;
+	
 		controller.getSelectionStateConverter().addListener(this);
+		
+	    onSelectionStateChanged(SelectionState.selected_zero);
+
 	}
 
 	public Color getEdgeColor() {

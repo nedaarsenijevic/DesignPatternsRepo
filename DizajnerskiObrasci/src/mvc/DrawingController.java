@@ -93,6 +93,8 @@ public class DrawingController {
 
 		            System.out.println("Selected shapes are: " + selectedShapes.size());
 		        }
+		        getSelectionStateConverter().updateSelectionCount(selectedShapes.size());
+
 		    }
 
 		    
