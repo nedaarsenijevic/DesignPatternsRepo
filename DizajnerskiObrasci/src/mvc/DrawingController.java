@@ -30,6 +30,7 @@ import geometry.Line;
 import geometry.Point;
 import geometry.Rectangle;
 import geometry.Shape;
+import observer.SelectionStateConversion;
 
 public class DrawingController {
 
@@ -41,6 +42,8 @@ public class DrawingController {
 	private Point startPoint;
 	private Color edgeColor = Color.BLACK; 
 	private Color fillColor = Color.WHITE; 
+	
+	private SelectionStateConversion selectionStateConversion = new SelectionStateConversion();
 
 	public DrawingController(DrawingModel model, DrawingFrame frame) {
 		this.model = model;
@@ -100,6 +103,9 @@ public class DrawingController {
 		        selectedShapes.clear(); 
 		        System.out.println("All shapes deselected.");
 		    }
+		    
+		    //observer
+		    selectionStateConversion.updateSelectionCount(selectedShapes.size());
 		}
 		
 	 		
@@ -367,7 +373,11 @@ public class DrawingController {
 	    return fillColor;
 	}
 
-	
+	//observer
+	public SelectionStateConversion getSelectionStateConverter() {
+	    return selectionStateConversion;
+	}
+
 
 	
 }

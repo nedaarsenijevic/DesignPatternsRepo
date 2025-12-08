@@ -32,6 +32,8 @@ import geometry.Line;
 import geometry.Point;
 import geometry.Rectangle;
 import geometry.Shape;
+import observer.SelectionState;
+import observer.SelectionStateListener;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -51,7 +53,7 @@ import java.awt.SystemColor;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class DrawingFrame extends JFrame {
+public class DrawingFrame extends JFrame implements SelectionStateListener {
 	
 	private DrawingController controller;
 	private DrawingView view = new DrawingView();
@@ -73,6 +75,9 @@ public class DrawingFrame extends JFrame {
 	private JLabel lblNewLabel_1;
 	private JLabel lblShapesSection_1;
 	private JLabel lblNewLabel_2;
+	
+	private JButton btnDelete;
+	private JButton btnModify;
 
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -212,7 +217,8 @@ public class DrawingFrame extends JFrame {
 		btngroupShape.add(tglbtnSelect);
 
 		//DELETE BUTTON
-		JButton btnDelete = new JButton("Delete");
+		//JButton btnDelete = new JButton("Delete");
+		btnDelete = new JButton("Delete");
 		btnDelete.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\delete.png"));
 		btnDelete.setForeground(Color.DARK_GRAY);
 		btnDelete.setFont(new Font("Corbel", Font.BOLD, 14));
@@ -226,7 +232,8 @@ public class DrawingFrame extends JFrame {
 		});
 
 		//MODIFY BUTTON
-		JButton btnModify = new JButton("Modify");
+		//JButton btnModify = new JButton("Modify");
+		btnModify = new JButton("Modify");
 		btnModify.setIcon(new ImageIcon("C:\\Users\\Win10\\Downloads\\software.png"));
 		btnModify.setFont(new Font("Corbel", Font.BOLD, 14));
 		btnModify.setForeground(Color.DARK_GRAY);
@@ -249,6 +256,7 @@ public class DrawingFrame extends JFrame {
 		
 		//controller = new DrawingController(new DrawingModel(), this);
 
+
 	}
 
 	public DrawingView getView() {
@@ -257,6 +265,7 @@ public class DrawingFrame extends JFrame {
 
 	public void setController(DrawingController controller) {
 		this.controller = controller;
+		controller.getSelectionStateConverter().addListener(this);
 	}
 
 	public Color getEdgeColor() {
@@ -337,6 +346,38 @@ public class DrawingFrame extends JFrame {
 
 	public void setTglbtnHexagon(JToggleButton tglbtnHexagon) {
 		this.tglbtnHexagon = tglbtnHexagon;
+	}
+	
+	//delete i modfiy
+	public JButton getBtnDelete() {
+	    return btnDelete;
+	}
+
+	public JButton getBtnModify() {
+	    return btnModify;
+	}
+
+
+	@Override
+	public void onSelectionStateChanged(SelectionState state) {
+		// TODO Auto-generated method stub
+		switch(state) {
+		
+		case selected_zero:
+			 btnDelete.setEnabled(false);
+	            btnModify.setEnabled(false);
+	            break;
+	            
+		case selected_one:
+			btnDelete.setEnabled(true);
+			btnModify.setEnabled(true);
+			break;
+			
+		case selected_multi:
+			btnDelete.setEnabled(true);
+			btnModify.setEnabled(false);
+			break;
+		}
 	}
 	
 	
