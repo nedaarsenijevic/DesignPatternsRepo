@@ -30,6 +30,7 @@ import geometry.Line;
 import geometry.Point;
 import geometry.Rectangle;
 import geometry.Shape;
+import observer.SelectionButtonsObserver;
 import observer.SelectionStateConversion;
 
 public class DrawingController {
@@ -48,6 +49,10 @@ public class DrawingController {
 	public DrawingController(DrawingModel model, DrawingFrame frame) {
 		this.model = model;
 		this.frame = frame;
+		
+		//observer
+		 SelectionButtonsObserver buttonObserver = new SelectionButtonsObserver(frame);
+		 selectionStateConversion.addListener(buttonObserver);
 	}
 
 	public void delete(ActionEvent e) {

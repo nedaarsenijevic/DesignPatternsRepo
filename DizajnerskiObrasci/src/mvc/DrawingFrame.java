@@ -53,7 +53,7 @@ import java.awt.SystemColor;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class DrawingFrame extends JFrame implements SelectionStateListener {
+public class DrawingFrame extends JFrame {
 	
 	private DrawingController controller;
 	private DrawingView view = new DrawingView();
@@ -245,8 +245,13 @@ public class DrawingFrame extends JFrame implements SelectionStateListener {
 		});
 		buttonPanel.add(btnModify);
 		
+		//initial disable
+		btnModify.setEnabled(false);
+		btnDelete.setEnabled(false);
+		
 		lblNewLabel_2 = new JLabel("New label");
 		buttonPanel.add(lblNewLabel_2);
+		
 
 		view.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
@@ -266,9 +271,9 @@ public class DrawingFrame extends JFrame implements SelectionStateListener {
 	public void setController(DrawingController controller) {
 		this.controller = controller;
 	
-		controller.getSelectionStateConverter().addListener(this);
+		//controller.getSelectionStateConverter().addListener(this);
 		
-	    onSelectionStateChanged(SelectionState.selected_zero);
+	//s    onSelectionStateChanged(SelectionState.selected_zero);
 
 	}
 
@@ -362,27 +367,6 @@ public class DrawingFrame extends JFrame implements SelectionStateListener {
 	}
 
 
-	@Override
-	public void onSelectionStateChanged(SelectionState state) {
-		// TODO Auto-generated method stub
-		switch(state) {
 		
-		case selected_zero:
-			 btnDelete.setEnabled(false);
-	            btnModify.setEnabled(false);
-	            break;
-	            
-		case selected_one:
-			btnDelete.setEnabled(true);
-			btnModify.setEnabled(true);
-			break;
-			
-		case selected_multi:
-			btnDelete.setEnabled(true);
-			btnModify.setEnabled(false);
-			break;
-		}
-	}
-	
 	
 }
