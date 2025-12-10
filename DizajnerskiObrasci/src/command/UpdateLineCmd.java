@@ -2,11 +2,49 @@ package command;
 
 import geometry.Line;
 import geometry.Point;
+import geometry.Shape;
 
 
-public class UpdateLineCmd implements Command {
+public class UpdateLineCmd extends UpdateShapeCmd  {
 
-	private Line line;
+	public UpdateLineCmd(Shape originalShape, Shape newState) {
+		super(originalShape, newState);
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	protected Shape cloneShape(Shape shape) {
+		// TODO Auto-generated method stub
+		Line l = (Line) shape;
+
+        return new Line(
+            new Point(l.getStartPoint().getX(), l.getStartPoint().getY()),
+            new Point(l.getEndPoint().getX(), l.getEndPoint().getY()),
+            l.getColor()
+        );
+	}
+
+	@Override
+	protected void applyState(Shape target, Shape source) {
+		// TODO Auto-generated method stub
+		  Line t = (Line) target;
+	        Line s = (Line) source;
+
+	        t.getStartPoint().setX(s.getStartPoint().getX());
+	        t.getStartPoint().setY(s.getStartPoint().getY());
+
+	        t.getEndPoint().setX(s.getEndPoint().getX());
+	        t.getEndPoint().setY(s.getEndPoint().getY());
+
+	        t.setColor(s.getColor());
+		
+	}
+
+
+	
+}
+
+	/*private Line line;
 	private Line newLine;
 	private Line tempLine = new Line();
 	
@@ -63,3 +101,4 @@ public class UpdateLineCmd implements Command {
 	}
 
 }
+*/

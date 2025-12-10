@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 
 import command.AddShapeCmd;
 import command.Command;
+import command.HistoryCommand;
 import command.RemoveShapeCmd;
 import command.UpdateCircleCmd;
 import command.UpdateLineCmd;
@@ -45,6 +46,8 @@ public class DrawingController {
 	private Color fillColor = Color.WHITE; 
 	
 	private SelectionStateConversion selectionStateConversion = new SelectionStateConversion();
+	private HistoryCommand history = new HistoryCommand();
+
 
 	public DrawingController(DrawingModel model, DrawingFrame frame) {
 		this.model = model;
@@ -63,6 +66,8 @@ public class DrawingController {
 	            for (Shape shape : selectedShapes) {
 	                RemoveShapeCmd removeShapeCmd = new RemoveShapeCmd(shape, model);
 	                removeShapeCmd.execute();
+	                history.push(removeShapeCmd);
+
 	            }
 
 	            selectedShapes.clear();
@@ -126,6 +131,8 @@ public class DrawingController {
 				Circle circle = dlgCircle.getCircle();
 				AddShapeCmd addCircle = new AddShapeCmd(circle, model);
 				addCircle.execute();
+				//ostatak je dodat kad sam krenula da radim command sa history kalsom
+				history.push(addCircle);
 				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 			}
@@ -143,6 +150,7 @@ public class DrawingController {
 				Donut donut = dlgDonut.getDonut();
 				AddShapeCmd addDonut = new AddShapeCmd(donut, model);
 				addDonut.execute();
+				history.push(addDonut);
 				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 
@@ -162,6 +170,7 @@ public class DrawingController {
 				Rectangle rectangle = dlgRectangle.getRectangle();
 				AddShapeCmd addRect = new AddShapeCmd(rectangle, model);
 				addRect.execute();
+				history.push(addRect);
 				//model.add(dlgRectangle.getRectangle());
 				frame.getView().repaint();
 			}
@@ -178,6 +187,7 @@ public class DrawingController {
 				 HexagonAdapter hexagon = dlgHexagonAdapter.getHexagon();
 				 AddShapeCmd addHexa = new AddShapeCmd(hexagon, model);
 				 addHexa.execute();
+				 history.push(addHexa);
 				    //model.add(dlgHexagonAdapter.getHexagon());
 				    frame.getView().repaint();
 			    }
@@ -194,6 +204,7 @@ public class DrawingController {
 				Point point = dlgPoint.getPoint();
 				AddShapeCmd addPoint = new AddShapeCmd(point, model);
 				addPoint.execute();
+				history.push(addPoint);
 				//model.add(dlgPoint.getPoint());
 				frame.repaint();
 			}
@@ -201,22 +212,35 @@ public class DrawingController {
 		}
 
 		if (frame.getTglbtnLine().isSelected()) {
-			if (startPoint != null) {
-				DlgLine dlgLine = new DlgLine();
-				dlgLine.setLine(startPoint, clickPosition);
-				dlgLine.setColor(edgeColor);
-				dlgLine.setVisible(true);
+			/*
+			 * if (startPoint != null) { DlgLine dlgLine = new DlgLine();
+			 * dlgLine.setLine(startPoint, clickPosition); dlgLine.setColor(edgeColor);
+			 * dlgLine.setVisible(true);
+			 * 
+			 * if (dlgLine.getLine() != null) { model.add(dlgLine.getLine());
+			 * frame.repaint(); } startPoint = null; return; } else { startPoint =
+			 * clickPosition; return; }
+			 */
+			 if (startPoint == null) {
+			        startPoint = clickPosition;
+			        return;
+			    }
 
-				if (dlgLine.getLine() != null) {
-					model.add(dlgLine.getLine());
-					frame.repaint();
-				}
-				startPoint = null;
-				return;
-			} else {
-				startPoint = clickPosition;
-				return;
-			}
+			    DlgLine dlgLine = new DlgLine();
+			    dlgLine.setLine(startPoint, clickPosition);
+			    dlgLine.setColor(edgeColor);
+			    dlgLine.setVisible(true);
+
+			    if (dlgLine.getLine() != null) {
+			        Line line = dlgLine.getLine();
+			        AddShapeCmd addLine = new AddShapeCmd(line, model);
+			        addLine.execute();
+			        history.push(addLine);
+			        frame.repaint();
+			    }
+
+			    startPoint = null;
+			    return;
 		}
 		if(selectedShape != null)
 			selectedShape.setSelected(true);
@@ -254,6 +278,7 @@ public class DrawingController {
 	        	Point newPoint = new Point(dlgPoint.getPoint().getX(), dlgPoint.getPoint().getY());
 	        	UpdatePointCmd updatePoint = new UpdatePointCmd(point, newPoint);
 	        	updatePoint.execute();
+	        	history.push(updatePoint);
 	        	frame.getView().repaint();
 //	            ((Point) shape).setX(dlgPoint.getPoint().getX());
 //	            ((Point) shape).setY(dlgPoint.getPoint().getY());
@@ -271,6 +296,7 @@ public class DrawingController {
 	            if (newLine.getStartPoint() != null && newLine.getEndPoint() != null) {
 	                UpdateLineCmd updateLineCmd = new UpdateLineCmd((Line) shape, newLine);
 	                updateLineCmd.execute();
+	                history.push(updateLineCmd);
 	            } else {
 	                System.err.println("New Line points are not properly initialized.");
 	            }
@@ -286,7 +312,8 @@ public class DrawingController {
 
 	        if (updatedRect != null) {
 	        	   UpdateRectCmd updateRectCmd = new UpdateRectCmd((Rectangle) shape, updatedRect);
-	               updateRectCmd.execute(); 
+	               updateRectCmd.execute();
+	               history.push(updateRectCmd);
 	               frame.getView().repaint(); }	
 	        } 
 	    
@@ -302,6 +329,7 @@ public class DrawingController {
 	    	    if (updatedHexa != null) {
 	    	    	UpdateHexCmd updateHexCmd = new UpdateHexCmd((HexagonAdapter) shape, updatedHexa);
 	    	        updateHexCmd.execute();
+	    	        history.push(updateHexCmd);
 	    	        frame.getView().repaint();
 	    	    }
 	        } 
@@ -318,6 +346,7 @@ public class DrawingController {
 	        		
 	        		UpdateDonutCmd updateDonutCmd = new UpdateDonutCmd((Donut) shape, updatedDonut);
 	        		updateDonutCmd.execute();
+	        		history.push(updateDonutCmd);
 	        		frame.getView().repaint();
 	        		
 	        	} catch (Exception e) {
@@ -337,6 +366,7 @@ public class DrawingController {
 	            try {
 	                UpdateCircleCmd updateCircle = new UpdateCircleCmd((Circle) shape, updatedCircle);
 	                updateCircle.execute();
+	                history.push(updateCircle);
 	                frame.getView().repaint();
 	            } catch (Exception e1) {
 	            	System.out.println("Error updating circle: " + e1.getMessage());
@@ -347,6 +377,28 @@ public class DrawingController {
 }
 	 frame.getView().repaint();   
 }
+	
+	public void undo()
+	{
+		if(history.canUndo())
+		{
+			Command cmd = history.popUndo();
+			cmd.unexecute();
+			history.pushRedo(cmd);
+			frame.repaint();
+		}
+	}
+	
+	public void redo()
+	{
+		if(history.canRedo())
+		{
+			Command cmd = history.popRedo();
+			cmd.execute();
+			history.push(cmd);
+			frame.repaint();
+		}
+	}
 	
 	public Shape getSelectedShape() {
 		return selectedShape;

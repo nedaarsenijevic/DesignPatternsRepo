@@ -78,6 +78,9 @@ public class DrawingFrame extends JFrame {
 	
 	private JButton btnDelete;
 	private JButton btnModify;
+	
+	private JButton btnUndo;
+	private JButton btnRedo;
 
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -244,6 +247,32 @@ public class DrawingFrame extends JFrame {
 			}
 		});
 		buttonPanel.add(btnModify);
+		
+// ...................UNDO BUTTON.....................
+		btnUndo = new JButton("Undo");
+		btnUndo.setBackground(Color.WHITE);
+		btnUndo.setForeground(Color.DARK_GRAY);
+		btnUndo.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnUndo.setEnabled(true); 
+		btnUndo.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.undo();
+		    }
+		});
+		buttonPanel.add(btnUndo);
+		
+// ................ REDO BUTTON ............................
+		btnRedo = new JButton("Redo");
+		btnRedo.setBackground(Color.WHITE);
+		btnRedo.setForeground(Color.DARK_GRAY);
+		btnRedo.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnRedo.setEnabled(true);
+		btnRedo.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.redo();
+		    }
+		});
+		buttonPanel.add(btnRedo);
 		
 		//initial disable
 		btnModify.setEnabled(false);

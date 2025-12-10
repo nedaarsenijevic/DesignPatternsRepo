@@ -2,10 +2,47 @@ package command;
 
 import geometry.Point;
 import geometry.Rectangle;
+import geometry.Shape;
 
-public class UpdateRectCmd implements Command {
+public class UpdateRectCmd extends UpdateShapeCmd {
 
-	private Rectangle rectangle;
+	public UpdateRectCmd(Shape originalShape, Shape newState) {
+		super(originalShape, newState);
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	protected Shape cloneShape(Shape shape) {
+		// TODO Auto-generated method stub
+		 Rectangle r = (Rectangle) shape;
+
+	        return new Rectangle(
+	            new Point(r.getUpperLeft().getX(), r.getUpperLeft().getY()),
+	            r.getWidth(),
+	            r.getHeight(),
+	            r.getColor(),
+	            r.getFillColor()
+	        );
+	}
+
+	@Override
+	protected void applyState(Shape target, Shape source) {
+		// TODO Auto-generated method stub
+		  Rectangle t = (Rectangle) target;
+	        Rectangle s = (Rectangle) source;
+
+	        t.getUpperLeft().setX(s.getUpperLeft().getX());
+	        t.getUpperLeft().setY(s.getUpperLeft().getY());
+	        t.setWidth(s.getWidth());
+	        t.setHeight(s.getHeight());
+	        t.setColor(s.getColor());
+	        t.setFillColor(s.getFillColor());
+		
+	}
+	
+	
+}
+	/*private Rectangle rectangle;
 	private Rectangle newRect;
 	private Rectangle tempRect;
 	
@@ -50,3 +87,4 @@ public class UpdateRectCmd implements Command {
 	}
 
 }
+*/

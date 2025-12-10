@@ -1,41 +1,48 @@
 package command;
 
 import geometry.Point;
+import geometry.Shape;
 
-public class UpdatePointCmd implements Command {
+public class UpdatePointCmd extends UpdateShapeCmd  {
 
-	private Point point;
-	private Point newPoint;
-	private Point tempPoint = new Point();
+//	private Point point;
+//	private Point newPoint;
+//	private Point tempPoint = new Point();
 	
-	public UpdatePointCmd(Point point, Point newPoint)
+	public UpdatePointCmd(Point original, Point newState)
 	{
-		this.point = point;
-		this.newPoint = newPoint;
+        super(original, newState);
 	}
 	
 	
-	@Override
-	public void execute() {
-		// TODO Auto-generated method stub
-		tempPoint.setX(point.getX());
-		tempPoint.setY(point.getY());
-		tempPoint.setColor(point.getColor());
-		
-		point.setX(newPoint.getX());
-		point.setY(newPoint.getY());
-		point.setColor(newPoint.getColor());
-		
-		
-	}
+	/*
+	 * @Override public void execute() { // TODO Auto-generated method stub
+	 * tempPoint.setX(point.getX()); tempPoint.setY(point.getY());
+	 * tempPoint.setColor(point.getColor());
+	 * 
+	 * point.setX(newPoint.getX()); point.setY(newPoint.getY());
+	 * point.setColor(newPoint.getColor());
+	 * 
+	 * 
+	 * }
+	 */
 
 	@Override
-	public void unexecute() {
+	protected Shape cloneShape(Shape shape) {
 		// TODO Auto-generated method stub
-		
-		point.setX(tempPoint.getX());
-		point.setY(tempPoint.getY());
-		
+		 Point p = (Point) shape;
+	     return new Point(p.getX(), p.getY(), p.getColor());
+	}
+
+
+	@Override
+	protected void applyState(Shape target, Shape source) {
+		 Point t = (Point) target;
+	        Point s = (Point) source;
+
+	        t.setX(s.getX());
+	        t.setY(s.getY());
+	        t.setColor(s.getColor());
 	}
 
 }
