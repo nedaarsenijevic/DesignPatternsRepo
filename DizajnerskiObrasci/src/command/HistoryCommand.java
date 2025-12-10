@@ -17,6 +17,11 @@ public class HistoryCommand {
         redoStack.clear();
     }
     
+    public void pushUndo(Command cmd) {
+        undoStack.push(cmd);
+    }
+
+    
     public Command popUndo() {
         return undoStack.isEmpty() ? null : undoStack.pop();
     }

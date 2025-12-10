@@ -8,10 +8,10 @@ public abstract class UpdateShapeCmd implements Command {
 	protected Shape newState;         // novo stanje (iz dijaloga)
 	protected Shape oldState;   
 	
-	public UpdateShapeCmd(Shape originalShape, Shape newState) {
+	public UpdateShapeCmd(Shape originalShape, Shape providedNewState) {
 		
         this.originalShape = originalShape;
-        this.newState = newState;
+        this.newState = cloneShape(providedNewState);
      
     }
 	

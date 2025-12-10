@@ -11,11 +11,14 @@ import javax.swing.JOptionPane;
 import command.AddShapeCmd;
 import command.Command;
 import command.HistoryCommand;
+import command.MultiRemoveShapeCmd;
 import command.RemoveShapeCmd;
 import command.UpdateCircleCmd;
 import command.UpdateLineCmd;
 import command.UpdatePointCmd;
 import command.UpdateRectCmd;
+import command.ZOrderAction;
+import command.ZOrderCommands;
 import command.UpdateDonutCmd;
 import command.UpdateHexCmd;
 import drawing.DlgCircle;
@@ -62,13 +65,20 @@ public class DrawingController {
 	    if (!model.getShapes().isEmpty()) {
 	        if (JOptionPane.showConfirmDialog(null, "Do you really want to delete the selected object?", "Yes",
 	                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == 0) {
-
-	            for (Shape shape : selectedShapes) {
-	                RemoveShapeCmd removeShapeCmd = new RemoveShapeCmd(shape, model);
-	                removeShapeCmd.execute();
-	                history.push(removeShapeCmd);
-
-	            }
+	        	
+				/*
+				 * ArrayList<Shape> temp = new ArrayList<>(selectedShapes);
+				 * 
+				 * for (Shape shape : temp) { RemoveShapeCmd removeShapeCmd = new
+				 * RemoveShapeCmd(shape, model); removeShapeCmd.execute();
+				 * history.push(removeShapeCmd);
+				 * 
+				 * }
+				 */
+	        	
+	        	MultiRemoveShapeCmd cmd = new MultiRemoveShapeCmd(selectedShapes, model);
+	        	cmd.execute();
+	        	history.push(cmd);
 
 	            selectedShapes.clear();
 	            frame.repaint();
@@ -353,7 +363,9 @@ public class DrawingController {
 	        		 System.out.println("Error updating donut: " + e.getMessage());
 	        		 e.printStackTrace();
 	        	}      	
-	        } else if (shape instanceof Circle) 
+	        }
+	        }
+	        else if (shape instanceof Circle) 
 	        {
 	        DlgCircle dlgCircle = new DlgCircle();
 	        dlgCircle.setCircle((Circle) shape);
@@ -374,9 +386,9 @@ public class DrawingController {
 	            }
 	        }
 	    }
-}
+//}
 	 frame.getView().repaint();   
-}
+}	
 	
 	public void undo()
 	{
@@ -395,9 +407,66 @@ public class DrawingController {
 		{
 			Command cmd = history.popRedo();
 			cmd.execute();
-			history.push(cmd);
+			history.pushUndo(cmd);
 			frame.repaint();
 		}
+	}
+	
+	public void toFront() {
+		int i = frame.getView().getSelected();
+		if (i == -1) return;
+		
+		Shape shape = model.getShapes().get(i);
+		
+		if(i == model.getShapes().size() - 1) return;
+		
+		ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.TO_FRONT);
+		cmd.execute();
+		history.push(cmd);
+		frame.repaint();
+	}
+	
+	public void toBack()
+	{
+		int i = frame.getView().getSelected();
+	    if (i == -1) return;
+
+	    Shape shape = model.getShapes().get(i);
+
+	    if (i == 0) return;
+
+	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.TO_BACK);
+	    cmd.execute();
+	    history.push(cmd);
+	    frame.repaint();
+	}
+
+	public void bringToFront() {
+	    int i = frame.getView().getSelected();
+	    if (i == -1) return;
+
+	    Shape shape = model.getShapes().get(i);
+
+	    if (i == model.getShapes().size() - 1) return;
+
+	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.BRING_TO_FRONT);
+	    cmd.execute();
+	    history.push(cmd);
+	    frame.repaint();
+	}
+
+	public void bringToBack() {
+	    int i = frame.getView().getSelected();
+	    if (i == -1) return;
+
+	    Shape shape = model.getShapes().get(i);
+
+	    if (i == 0) return;
+
+	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.BRING_TO_BACK);
+	    cmd.execute();
+	    history.push(cmd);
+	    frame.repaint();
 	}
 	
 	public Shape getSelectedShape() {

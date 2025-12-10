@@ -81,7 +81,12 @@ public class DrawingFrame extends JFrame {
 	
 	private JButton btnUndo;
 	private JButton btnRedo;
-
+	
+	private JButton btnToFront;
+	private JButton btnToBack;
+	private JButton btnBringToBack;
+	private JButton btnBringToFront;
+	
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
 		setTitle("IT33-2021-NEDA-ARSENIJEVIC");
@@ -277,6 +282,60 @@ public class DrawingFrame extends JFrame {
 		//initial disable
 		btnModify.setEnabled(false);
 		btnDelete.setEnabled(false);
+		
+// .............. TO FRONT ......................
+		btnToFront = new JButton("To Front");
+		btnToFront.setBackground(Color.WHITE);
+		btnToFront.setForeground(Color.DARK_GRAY);
+		btnToFront.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnToFront.setEnabled(true);
+		btnToFront.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.toFront();
+		    }
+		});
+		buttonPanel.add(btnToFront);
+
+// .............. TO BACK ......................
+		btnToBack = new JButton("To Back");
+		btnToBack.setBackground(Color.WHITE);
+		btnToBack.setForeground(Color.DARK_GRAY);
+		btnToBack.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnToBack.setEnabled(true);
+		btnToBack.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.toBack();
+		    }
+		});
+		buttonPanel.add(btnToBack);
+
+// .............. BRING TO FRONT ......................
+		btnBringToFront = new JButton("Bring To Front");
+		btnBringToFront.setBackground(Color.WHITE);
+		btnBringToFront.setForeground(Color.DARK_GRAY);
+		btnBringToFront.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnBringToFront.setEnabled(true);
+		btnBringToFront.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.bringToFront();
+		    }
+		});
+		buttonPanel.add(btnBringToFront);
+
+// .............. BRING TO BACK ......................
+		btnBringToBack = new JButton("Bring To Back");
+		btnBringToBack.setBackground(Color.WHITE);
+		btnBringToBack.setForeground(Color.DARK_GRAY);
+		btnBringToBack.setFont(new Font("Corbel", Font.BOLD, 14));
+		btnBringToBack.setEnabled(true);
+		btnBringToBack.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        controller.bringToBack();
+		    }
+		});
+		buttonPanel.add(btnBringToBack);
+
+
 		
 		lblNewLabel_2 = new JLabel("New label");
 		buttonPanel.add(lblNewLabel_2);
