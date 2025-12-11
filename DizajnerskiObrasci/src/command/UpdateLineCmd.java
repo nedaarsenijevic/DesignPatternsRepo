@@ -39,6 +39,13 @@ public class UpdateLineCmd extends UpdateShapeCmd  {
 	        t.setColor(s.getColor());
 		
 	}
+	
+	@Override
+	public String toString() {
+	    return "Modified Line:\n" +
+	           "OLD: " + oldState.toString() + "\n" +
+	           "NEW: " + newState.toString();
+	}
 
 
 	

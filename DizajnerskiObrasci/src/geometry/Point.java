@@ -96,8 +96,11 @@ public class Point extends Shape {
 		}
 	}
 	
+	@Override
 	public String toString() {
-		return "Point (" + x + "," + y + ")";	}
+	    return "Point (x=" + x + ", y=" + y + ")";
+	}
+
 	
 	@Override
 	public void draw(Graphics g) {

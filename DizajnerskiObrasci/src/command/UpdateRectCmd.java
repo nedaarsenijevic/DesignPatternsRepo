@@ -40,6 +40,13 @@ public class UpdateRectCmd extends UpdateShapeCmd {
 		
 	}
 	
+	@Override
+	public String toString() {
+	    return "Modified Rectangle:\n" +
+	           "OLD: " + oldState.toString() + "\n" +
+	           "NEW: " + newState.toString();
+	}
+
 	
 }
 	/*private Rectangle rectangle;

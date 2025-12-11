@@ -72,8 +72,11 @@ public class Line extends Shape{
 		}
 	}
 	public String toString() {
-		return startPoint + "-->" + endPoint; 
-	}
+		 return "Line (Start: x=" + startPoint.getX() +
+		           ", y=" + startPoint.getY() +
+		           " | End: x=" + endPoint.getX() +
+		           ", y=" + endPoint.getY() + ")";	
+		}
 	@Override
 	public void draw(Graphics g) {
 		g.setColor(this.color);

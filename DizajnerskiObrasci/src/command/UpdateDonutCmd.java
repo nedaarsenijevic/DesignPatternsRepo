@@ -48,6 +48,14 @@ public class UpdateDonutCmd extends UpdateShapeCmd {
         t.setColor(s.getColor());
         t.setFillColor(s.getFillColor());
     }
+	
+	@Override
+	public String toString() {
+	    return "Modified Donut:\n" +
+	           "OLD: " + oldState.toString() + "\n" +
+	           "NEW: " + newState.toString();
+	}
+
 		
 }
 

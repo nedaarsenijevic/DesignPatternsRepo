@@ -177,5 +177,10 @@ public class HexagonAdapter extends Shape {
 	    return false;
 	}
 	
-	
+	public String toString()
+	{
+		return "Hexagon (centerX=" + hexa_center.getX() +
+		           ", centerY=" + hexa_center.getY() +
+		           ", radius=" + hexa_radius + ")";
+	}
 }

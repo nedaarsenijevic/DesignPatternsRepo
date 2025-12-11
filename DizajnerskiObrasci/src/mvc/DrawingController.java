@@ -76,9 +76,25 @@ public class DrawingController {
 				 * }
 				 */
 	        	
-	        	MultiRemoveShapeCmd cmd = new MultiRemoveShapeCmd(selectedShapes, model);
-	        	cmd.execute();
-	        	history.push(cmd);
+				/*
+				 * MultiRemoveShapeCmd cmd = new MultiRemoveShapeCmd(selectedShapes, model);
+				 * cmd.execute(); history.push(cmd);
+				 * 
+				 * frame.appendLog(cmd.toString());
+				 */
+	        	if (selectedShapes.size() == 1) {
+	        	    RemoveShapeCmd cmd = new RemoveShapeCmd(selectedShapes.get(0), model);
+	        	    cmd.execute();
+	        	    history.push(cmd);
+	        	    frame.appendLog(cmd.toString());
+	        	} else {
+	        	    MultiRemoveShapeCmd cmd = new MultiRemoveShapeCmd(selectedShapes, model);
+	        	    cmd.execute();
+	        	    history.push(cmd);
+	        	    frame.appendLog(cmd.toString());
+	        	}
+
+
 
 	            selectedShapes.clear();
 	            frame.repaint();
@@ -106,9 +122,14 @@ public class DrawingController {
 		            if (selectedShapes.contains(newShape)) {
 		                selectedShapes.remove(newShape);
 		                newShape.setSelected(false);
+		                //PROVERITI
+		                frame.appendLog("Deselected Shape: " + newShape.toString()); 
 		            } else {
 		                selectedShapes.add(newShape);
 		                newShape.setSelected(true);
+		                //log
+		                frame.appendLog("Selected Shape: " + newShape.toString());
+
 		            }
 
 		            System.out.println("Selected shapes are: " + selectedShapes.size());
@@ -123,6 +144,7 @@ public class DrawingController {
 		            shape.setSelected(false); 
 		        }
 		        selectedShapes.clear(); 
+		        frame.appendLog("Selection cleared");   
 		        System.out.println("All shapes deselected.");
 		    }
 		    
@@ -143,6 +165,7 @@ public class DrawingController {
 				addCircle.execute();
 				//ostatak je dodat kad sam krenula da radim command sa history kalsom
 				history.push(addCircle);
+				frame.appendLog(addCircle.toString());
 				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 			}
@@ -161,6 +184,7 @@ public class DrawingController {
 				AddShapeCmd addDonut = new AddShapeCmd(donut, model);
 				addDonut.execute();
 				history.push(addDonut);
+				frame.appendLog(addDonut.toString());
 				//model.add(dlgDonut.getDonut());
 				frame.getView().repaint();
 
@@ -181,6 +205,7 @@ public class DrawingController {
 				AddShapeCmd addRect = new AddShapeCmd(rectangle, model);
 				addRect.execute();
 				history.push(addRect);
+				frame.appendLog(addRect.toString());
 				//model.add(dlgRectangle.getRectangle());
 				frame.getView().repaint();
 			}
@@ -198,6 +223,8 @@ public class DrawingController {
 				 AddShapeCmd addHexa = new AddShapeCmd(hexagon, model);
 				 addHexa.execute();
 				 history.push(addHexa);
+					frame.appendLog(addHexa.toString());
+
 				    //model.add(dlgHexagonAdapter.getHexagon());
 				    frame.getView().repaint();
 			    }
@@ -215,6 +242,7 @@ public class DrawingController {
 				AddShapeCmd addPoint = new AddShapeCmd(point, model);
 				addPoint.execute();
 				history.push(addPoint);
+				frame.appendLog(addPoint.toString());
 				//model.add(dlgPoint.getPoint());
 				frame.repaint();
 			}
@@ -246,6 +274,7 @@ public class DrawingController {
 			        AddShapeCmd addLine = new AddShapeCmd(line, model);
 			        addLine.execute();
 			        history.push(addLine);
+					frame.appendLog(addLine.toString());
 			        frame.repaint();
 			    }
 
@@ -289,6 +318,7 @@ public class DrawingController {
 	        	UpdatePointCmd updatePoint = new UpdatePointCmd(point, newPoint);
 	        	updatePoint.execute();
 	        	history.push(updatePoint);
+	        	frame.appendLog(updatePoint.toString());
 	        	frame.getView().repaint();
 //	            ((Point) shape).setX(dlgPoint.getPoint().getX());
 //	            ((Point) shape).setY(dlgPoint.getPoint().getY());
@@ -307,6 +337,8 @@ public class DrawingController {
 	                UpdateLineCmd updateLineCmd = new UpdateLineCmd((Line) shape, newLine);
 	                updateLineCmd.execute();
 	                history.push(updateLineCmd);
+	                frame.appendLog(updateLineCmd.toString());  
+	                frame.getView().repaint();  
 	            } else {
 	                System.err.println("New Line points are not properly initialized.");
 	            }
@@ -324,6 +356,7 @@ public class DrawingController {
 	        	   UpdateRectCmd updateRectCmd = new UpdateRectCmd((Rectangle) shape, updatedRect);
 	               updateRectCmd.execute();
 	               history.push(updateRectCmd);
+	               frame.appendLog(updateRectCmd.toString());  
 	               frame.getView().repaint(); }	
 	        } 
 	    
@@ -340,6 +373,7 @@ public class DrawingController {
 	    	    	UpdateHexCmd updateHexCmd = new UpdateHexCmd((HexagonAdapter) shape, updatedHexa);
 	    	        updateHexCmd.execute();
 	    	        history.push(updateHexCmd);
+	    	        frame.appendLog(updateHexCmd.toString());
 	    	        frame.getView().repaint();
 	    	    }
 	        } 
@@ -357,6 +391,7 @@ public class DrawingController {
 	        		UpdateDonutCmd updateDonutCmd = new UpdateDonutCmd((Donut) shape, updatedDonut);
 	        		updateDonutCmd.execute();
 	        		history.push(updateDonutCmd);
+	                frame.appendLog(updateDonutCmd.toString());  
 	        		frame.getView().repaint();
 	        		
 	        	} catch (Exception e) {
@@ -379,6 +414,7 @@ public class DrawingController {
 	                UpdateCircleCmd updateCircle = new UpdateCircleCmd((Circle) shape, updatedCircle);
 	                updateCircle.execute();
 	                history.push(updateCircle);
+	                frame.appendLog(updateCircle.toString());  
 	                frame.getView().repaint();
 	            } catch (Exception e1) {
 	            	System.out.println("Error updating circle: " + e1.getMessage());
@@ -396,6 +432,7 @@ public class DrawingController {
 		{
 			Command cmd = history.popUndo();
 			cmd.unexecute();
+			frame.appendLog("Undo: " + cmd.toString());
 			history.pushRedo(cmd);
 			frame.repaint();
 		}
@@ -407,6 +444,7 @@ public class DrawingController {
 		{
 			Command cmd = history.popRedo();
 			cmd.execute();
+			frame.appendLog("Redo: " + cmd.toString());
 			history.pushUndo(cmd);
 			frame.repaint();
 		}
@@ -423,6 +461,7 @@ public class DrawingController {
 		ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.TO_FRONT);
 		cmd.execute();
 		history.push(cmd);
+		frame.appendLog(cmd.toString());
 		frame.repaint();
 	}
 	
@@ -438,6 +477,7 @@ public class DrawingController {
 	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.TO_BACK);
 	    cmd.execute();
 	    history.push(cmd);
+		frame.appendLog(cmd.toString());
 	    frame.repaint();
 	}
 
@@ -452,6 +492,7 @@ public class DrawingController {
 	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.BRING_TO_FRONT);
 	    cmd.execute();
 	    history.push(cmd);
+		frame.appendLog(cmd.toString());
 	    frame.repaint();
 	}
 
@@ -466,6 +507,7 @@ public class DrawingController {
 	    ZOrderCommands cmd = new ZOrderCommands(model, shape, ZOrderAction.BRING_TO_BACK);
 	    cmd.execute();
 	    history.push(cmd);
+		frame.appendLog(cmd.toString());
 	    frame.repaint();
 	}
 	

@@ -45,6 +45,14 @@ public class UpdateCircleCmd extends UpdateShapeCmd {
 		    t.setFillColor(s.getFillColor());
 		
 	 }
+	 
+	 @Override
+	 public String toString() {
+	     return "Modified Circle:\n" +
+	            "OLD: " + oldState.toString() + "\n" +
+	            "NEW: " + newState.toString();
+	 }
+
 		
 		/*
 		 * @Override public void execute() { try { // Sačuvaj trenutne vrednosti kruga

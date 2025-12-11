@@ -15,6 +15,7 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
@@ -86,6 +87,8 @@ public class DrawingFrame extends JFrame {
 	private JButton btnToBack;
 	private JButton btnBringToBack;
 	private JButton btnBringToFront;
+	
+	private JTextArea logCommands;
 	
 	public DrawingFrame() {
 		setBackground(Color.LIGHT_GRAY);
@@ -348,6 +351,14 @@ public class DrawingFrame extends JFrame {
 		});
 		
 		//controller = new DrawingController(new DrawingModel(), this);
+		
+// ................. LOGG COMMANDS AREA.................................
+		JLabel lblLog = new JLabel("LOG:");
+		logCommands = new JTextArea(5, 80);
+		logCommands.setEditable(false);
+		JScrollPane scrollLog = new JScrollPane(logCommands);
+		contentPane.add(scrollLog, BorderLayout.SOUTH);
+
 
 
 	}
@@ -453,7 +464,11 @@ public class DrawingFrame extends JFrame {
 	public JButton getBtnModify() {
 	    return btnModify;
 	}
-
+	
+	public void appendLog(String text)
+	{
+		logCommands.append(text + "\n\n");
+	}
 
 		
 	

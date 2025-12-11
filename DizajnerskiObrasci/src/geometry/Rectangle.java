@@ -115,10 +115,21 @@ public class Rectangle extends ShapeSurface {
 		}
 	}
 	
+	/*
+	 * public String toString() { return "Upper left point:" + upperLeft +
+	 * ", width =" + width + ",height = " + height; }
+	 */
 	
+	@Override
 	public String toString() {
-		return "Upper left point:" + upperLeft + ", width =" + width + ",height = " + height;
+	    return "Rectangle (x=" + upperLeft.getX() +
+	           ", y=" + upperLeft.getY() +
+	           ", width=" + width +
+	           ", height=" + height + ")";
 	}
+
+
+
 
 	
 	@Override

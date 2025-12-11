@@ -38,6 +38,13 @@ public class UpdateHexCmd extends UpdateShapeCmd {
         t.setFillColor(s.getFillColor());
 	}
 	
+	@Override
+	public String toString() {
+	    return "Modified Hexagon:\n" +
+	           "OLD: " + oldState.toString() + "\n" +
+	           "NEW: " + newState.toString();
+	}
+
 
 	/*
 	 * private HexagonAdapter hexagon; private HexagonAdapter newHexa; private

@@ -84,7 +84,9 @@ public class Circle extends ShapeSurface {
 	
 	
 	public String toString () {
-		return "Center point =" + "radius =" + radius;
+		return "Circle (centerX=" + center.getX() +
+		           ", centerY=" + center.getY() +
+		           ", radius=" + radius + ")";	
 	}
 	
 	@Override

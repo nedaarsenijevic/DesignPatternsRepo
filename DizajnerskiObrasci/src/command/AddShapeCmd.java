@@ -25,6 +25,9 @@ public class AddShapeCmd implements Command {
 		
 	}
 
-	
-	
+	@Override
+	public String toString() {
+	    return "Added Shape: " + shape.toString();
+	}
+
 }

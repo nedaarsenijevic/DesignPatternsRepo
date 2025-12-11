@@ -45,4 +45,11 @@ public class UpdatePointCmd extends UpdateShapeCmd  {
 	        t.setColor(s.getColor());
 	}
 
+	@Override
+	public String toString() {
+	    return "Modified Point:\n" +
+	           "OLD: " + oldState.toString() + "\n" +
+	           "NEW: " + newState.toString();
+	}
+
 }

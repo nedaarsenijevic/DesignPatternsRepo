@@ -75,10 +75,18 @@ public class Donut extends Circle { //extends je kljucna rec jer nasledjuje iz k
 		return innerRadius;
 	}
 	
-	public String toString() {
-		return super.toString() + " , innerRadius: " + innerRadius;
-	}
+	/*
+	 * public String toString() { return super.toString() + " , innerRadius: " +
+	 * innerRadius; }
+	 */
 	
+	public String toString() {
+		return "Donut (centerX=" + getCenter().getX() +
+		           ", centerY=" + getCenter().getY() +
+		           ", radius=" + getRadius() +
+		           ", innerRadius=" + innerRadius + ")";
+			}
+
 	public void draw(Graphics g) {
 		//super.draw(g); //spoljasnji krug
 		g.setColor(color);

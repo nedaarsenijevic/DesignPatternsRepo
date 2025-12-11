@@ -39,5 +39,27 @@ public class MultiRemoveShapeCmd implements Command {
 		}
 		
 	}
+	
+	@Override
+	public String toString() {
+	    StringBuilder sb = new StringBuilder();
+
+	    sb.append("Deleted Multiple Shapes: ")
+	      .append(deletedShapes.size())
+	      .append("\n");
+
+	    for (int i = 0; i < deletedShapes.size(); i++) {
+	        sb.append((i + 1))
+	          .append(") ")
+	          .append(deletedShapes.get(i).toString());
+
+	        if (i < deletedShapes.size() - 1)
+	            sb.append("\n");
+	    }
+
+	    return sb.toString();
+	}
+
+
 
 }

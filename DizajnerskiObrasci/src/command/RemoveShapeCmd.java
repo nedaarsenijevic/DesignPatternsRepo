@@ -26,7 +26,9 @@ public class RemoveShapeCmd implements Command {
 		model.getShapes().add(index, shape);
 	}
 	
-	/*
-	 * @Override public String toString() { return null; };
-	 */
+	@Override
+	public String toString() {
+	    return "Deleted Shape: " + shape.toString();
+	}
+
 }
