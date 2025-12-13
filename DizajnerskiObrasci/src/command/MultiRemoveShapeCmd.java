@@ -10,6 +10,7 @@ public class MultiRemoveShapeCmd implements Command {
 	private ArrayList<Shape> deletedShapes;
 	private DrawingModel model;
 	private ArrayList<Integer> index = new ArrayList<>();
+	private boolean undoMode;
 	
 	
 
@@ -26,35 +27,46 @@ public class MultiRemoveShapeCmd implements Command {
 		{
 			index.add(model.getShapes().indexOf(shape));
 			model.remove(shape);
+			undoMode = false;
+
 		}
 		
 	}
 
 	@Override
 	public void unexecute() {
-		// TODO Auto-generated method stub
-		for(int i=0; i < deletedShapes.size(); i++)
-		{
-			model.getShapes().add(index.get(i), deletedShapes.get(i));
-		}
-		
+	    for(int i = deletedShapes.size() - 1; i >= 0; i--) {
+	        model.getShapes().add(index.get(i), deletedShapes.get(i));
+	        undoMode = true;
+	    }
 	}
+
 	
+	/*
+	 * @Override public String toString() { StringBuilder sb = new StringBuilder();
+	 * 
+	 * sb.append("Deleted Multiple Shapes: ") .append(deletedShapes.size())
+	 * .append("\n");
+	 * 
+	 * for (int i = 0; i < deletedShapes.size(); i++) { sb.append((i + 1))
+	 * .append(") ") .append(deletedShapes.get(i).toString());
+	 * 
+	 * if (i < deletedShapes.size() - 1) sb.append("\n"); }
+	 * 
+	 * return sb.toString(); }
+	 */
 	@Override
 	public String toString() {
 	    StringBuilder sb = new StringBuilder();
 
-	    sb.append("Deleted Multiple Shapes: ")
-	      .append(deletedShapes.size())
-	      .append("\n");
+	    if (!undoMode) {
+	        sb.append("Deleted Multiple Shapes: ").append(deletedShapes.size());
+	    } else {
+	        sb.append("Restored Multiple Shapes: ").append(deletedShapes.size());
+	    }
 
 	    for (int i = 0; i < deletedShapes.size(); i++) {
-	        sb.append((i + 1))
-	          .append(") ")
-	          .append(deletedShapes.get(i).toString());
-
-	        if (i < deletedShapes.size() - 1)
-	            sb.append("\n");
+	        sb.append("\n").append(i + 1).append(") ").append(deletedShapes.get(i));
 	    }
 
 	    return sb.toString();

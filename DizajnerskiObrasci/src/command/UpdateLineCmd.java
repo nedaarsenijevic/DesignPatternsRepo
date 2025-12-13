@@ -24,28 +24,59 @@ public class UpdateLineCmd extends UpdateShapeCmd  {
         );
 	}
 
+	/*
+	 * @Override protected void applyState(Shape target, Shape source) { // TODO
+	 * Auto-generated method stub Line t = (Line) target; Line s = (Line) source;
+	 * 
+	 * t.getStartPoint().setX(s.getStartPoint().getX());
+	 * t.getStartPoint().setY(s.getStartPoint().getY());
+	 * 
+	 * t.getEndPoint().setX(s.getEndPoint().getX());
+	 * t.getEndPoint().setY(s.getEndPoint().getY());
+	 * 
+	 * t.setColor(s.getColor());
+	 * 
+	 * }
+	 */
 	@Override
 	protected void applyState(Shape target, Shape source) {
-		// TODO Auto-generated method stub
-		  Line t = (Line) target;
-	        Line s = (Line) source;
+	    Line t = (Line) target;
+	    Line s = (Line) source;
 
-	        t.getStartPoint().setX(s.getStartPoint().getX());
-	        t.getStartPoint().setY(s.getStartPoint().getY());
+	    t.setStartPoint(new Point(
+	        s.getStartPoint().getX(),
+	        s.getStartPoint().getY()
+	    ));
 
-	        t.getEndPoint().setX(s.getEndPoint().getX());
-	        t.getEndPoint().setY(s.getEndPoint().getY());
+	    t.setEndPoint(new Point(
+	        s.getEndPoint().getX(),
+	        s.getEndPoint().getY()
+	    ));
 
-	        t.setColor(s.getColor());
-		
+	    t.setColor(s.getColor());
 	}
+
 	
 	@Override
 	public String toString() {
+
+	    if (undoMode) {
+	        return "Line reverted to previous state:\n" +
+	               "FROM: " + newState + "\n" +
+	               "TO:   " + oldState;
+	    }
+
+	    if (redoMode) {
+	        return "Line re-applied to modified state:\n" +
+	               "OLD: " + oldState + "\n" +
+	               "NEW: " + newState;
+	    }
+
 	    return "Modified Line:\n" +
-	           "OLD: " + oldState.toString() + "\n" +
-	           "NEW: " + newState.toString();
+	           "OLD: " + oldState + "\n" +
+	           "NEW: " + newState;
 	}
+
 
 
 	

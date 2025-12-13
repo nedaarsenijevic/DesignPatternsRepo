@@ -12,6 +12,10 @@ public class ZOrderCommands implements Command{
 	private int oldIndex;
 	private int newIndex;
 	
+	public boolean undoMode = false;
+	public boolean redoMode = false;
+
+	
 	public ZOrderCommands(DrawingModel model, Shape shape, ZOrderAction action)
 	{
 		this.model = model;
@@ -46,6 +50,10 @@ public class ZOrderCommands implements Command{
 		model.getShapes().remove(shape);
 		model.getShapes().add(newIndex, shape);
 		
+		undoMode = false;
+		redoMode = false;
+
+		
 	}
 
 	@Override
@@ -53,12 +61,38 @@ public class ZOrderCommands implements Command{
 		// TODO Auto-generated method stub
 		model.getShapes().remove(shape);
         model.getShapes().add(oldIndex, shape);	
-		
+        undoMode = true;
+        redoMode = false;
+
 	}
 	
-	public String toString()
-	{
-		return "ZOrder: " + action.getActionName() + " " + shape.toString();
+	@Override
+	public String toString() {
+
+	    String info = shape.toString();
+
+	    // UNDO
+	    if (undoMode) {
+	        return "Undo Z-Order: " + action.getActionName() +
+	               "\nShape: " + info +
+	               "\nFROM index: " + newIndex +
+	               "\nTO index: " + oldIndex;
+	    }
+
+	    // REDO
+	    if (redoMode) {
+	        return "Redo Z-Order: " + action.getActionName() +
+	               "\nShape: " + info +
+	               "\nFROM index: " + oldIndex +
+	               "\nTO index: " + newIndex;
+	    }
+
+	    // NORMAL EXECUTE
+	    return "Z-Order: " + action.getActionName() +
+	           "\nShape: " + info +
+	           "\nFROM index: " + oldIndex +
+	           "\nTO index: " + newIndex;
 	}
+
 
 }

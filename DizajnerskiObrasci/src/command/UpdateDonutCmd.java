@@ -51,10 +51,24 @@ public class UpdateDonutCmd extends UpdateShapeCmd {
 	
 	@Override
 	public String toString() {
+
+	    if (undoMode) {
+	        return "Donut reverted to previous state:\n" +
+	               "FROM: " + newState + "\n" +
+	               "TO:   " + oldState;
+	    }
+
+	    if (redoMode) {
+	        return "Donut re-applied to modified state:\n" +
+	               "OLD: " + oldState + "\n" +
+	               "NEW: " + newState;
+	    }
+
 	    return "Modified Donut:\n" +
-	           "OLD: " + oldState.toString() + "\n" +
-	           "NEW: " + newState.toString();
+	           "OLD: " + oldState + "\n" +
+	           "NEW: " + newState;
 	}
+
 
 		
 }

@@ -40,10 +40,24 @@ public class UpdateHexCmd extends UpdateShapeCmd {
 	
 	@Override
 	public String toString() {
+
+	    if (undoMode) {
+	        return "Hexagon reverted to previous state:\n" +
+	               "FROM: " + newState + "\n" +
+	               "TO:   " + oldState;
+	    }
+
+	    if (redoMode) {
+	        return "Hexagon re-applied to modified state:\n" +
+	               "OLD: " + oldState + "\n" +
+	               "NEW: " + newState;
+	    }
+
 	    return "Modified Hexagon:\n" +
-	           "OLD: " + oldState.toString() + "\n" +
-	           "NEW: " + newState.toString();
+	           "OLD: " + oldState + "\n" +
+	           "NEW: " + newState;
 	}
+
 
 
 	/*

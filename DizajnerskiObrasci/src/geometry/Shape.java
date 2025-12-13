@@ -2,8 +2,9 @@ package geometry;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.io.Serializable;
 
-public abstract class Shape implements Moveable, Comparable { //moramo oznaciti da je abstract klasa
+public abstract class Shape implements Moveable, Comparable, Serializable  { //moramo oznaciti da je abstract klasa
 	protected boolean selected;
 	protected Color color;
 	

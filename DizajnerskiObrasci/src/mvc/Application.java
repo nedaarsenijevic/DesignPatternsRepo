@@ -2,6 +2,8 @@ package mvc;
 
 import javax.swing.JFrame;
 
+import strategy.CommandLogTxtLoadStrategy;
+
 public class Application {
 
 	public static void main(String[] args) {
@@ -10,6 +12,7 @@ public class Application {
 		DrawingFrame frame = new DrawingFrame();
 		frame.getView().setModel(model);
 		DrawingController controller = new DrawingController(model, frame);
+		controller.setLogLoadStrategy(new CommandLogTxtLoadStrategy());
 		frame.setController(controller);
 		//frame.setExtendedState(JFramae.MAXIMIZED_BOTH);
 		frame.setVisible(true);

@@ -7,6 +7,7 @@ public class AddShapeCmd implements Command {
 
 	private Shape shape;
 	private DrawingModel model;
+	private boolean undoMode;
 	
 	public AddShapeCmd(Shape shape, DrawingModel model)
 	{
@@ -16,18 +17,25 @@ public class AddShapeCmd implements Command {
 	
 	@Override
 	public void execute() {
-		model.add(shape);	
+		model.add(shape);
+		undoMode = false;
+
 	}
 
 	@Override
 	public void unexecute() {
 		model.remove(shape);
-		
+		undoMode = true;
+
 	}
 
 	@Override
 	public String toString() {
-	    return "Added Shape: " + shape.toString();
+	    if (undoMode) {
+	        return "Removed Shape: " + shape;
+	    }
+	    return "Added Shape: " + shape;
 	}
+
 
 }

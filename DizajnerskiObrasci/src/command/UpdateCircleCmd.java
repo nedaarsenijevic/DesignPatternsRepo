@@ -48,10 +48,24 @@ public class UpdateCircleCmd extends UpdateShapeCmd {
 	 
 	 @Override
 	 public String toString() {
+
+	     if (undoMode) {
+	         return "Circle reverted to previous state:\n" +
+	                "FROM: " + newState + "\n" +
+	                "TO:   " + oldState;
+	     }
+
+	     if (redoMode) {
+	         return "Circle re-applied to modified state:\n" +
+	                "OLD: " + oldState + "\n" +
+	                "NEW: " + newState;
+	     }
+
 	     return "Modified Circle:\n" +
-	            "OLD: " + oldState.toString() + "\n" +
-	            "NEW: " + newState.toString();
+	            "OLD: " + oldState + "\n" +
+	            "NEW: " + newState;
 	 }
+
 
 		
 		/*

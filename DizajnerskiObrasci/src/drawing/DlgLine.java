@@ -272,6 +272,12 @@ public class DlgLine extends JDialog {
 		textFieldX2.setText("" + endPoint.getX());
 		textFieldY2.setText("" + endPoint.getY());
 	}
+	
+	public void setLine(Line l) {
+	    setLine(l.getStartPoint(), l.getEndPoint());
+	    this.color = l.getColor();
+	}
+
 
 	public Line getLine() {
 		return line;

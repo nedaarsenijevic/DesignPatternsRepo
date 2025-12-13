@@ -40,13 +40,33 @@ public class UpdateRectCmd extends UpdateShapeCmd {
 		
 	}
 	
+	
 	@Override
 	public String toString() {
+
+	    if (undoMode) {
+	        // UNDO
+	        return "Rectangle reverted to previous state:\n" +
+	               "FROM: " + newState + "\n" +
+	               "TO:   " + oldState;
+	    }
+
+	    if (redoMode) {
+	        // REDO
+	        return "Rectangle re-applied to modified state:\n" +
+	               "OLD: " + oldState + "\n" +
+	               "NEW: " + newState;
+	    }
+
+	    // EXECUTE – prva modifikacija
 	    return "Modified Rectangle:\n" +
-	           "OLD: " + oldState.toString() + "\n" +
-	           "NEW: " + newState.toString();
+	           "OLD: " + oldState + "\n" +
+	           "NEW: " + newState;
 	}
 
+
+
+	
 	
 }
 	/*private Rectangle rectangle;

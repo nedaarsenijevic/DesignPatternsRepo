@@ -10,24 +10,37 @@ import geometry.Shape;
 
 public class DrawingView extends JPanel {
 
-	DrawingModel model = new DrawingModel();
+	//DrawingModel model = new DrawingModel();
+	private DrawingModel model;
 
 	public DrawingView() {
+		setBackground(Color.WHITE);
+
 	}
 
 	public void setModel(DrawingModel model) {
 		this.model = model;
 	}
 
-	public void paint(Graphics g) {
-		g.setColor(Color.WHITE);
-		g.fillRect(0, 0, getWidth(), getHeight());
-		// super.paint(g);
-		Iterator<Shape> it = model.getShapes().iterator();
-		while (it.hasNext()) {
-			it.next().draw(g);
-		}
+	/*
+	 * public void paint(Graphics g) {
+	 * 
+	 * System.out.println("VIEW SHAPES: " + model.getShapes().size());
+	 * 
+	 * g.setColor(Color.WHITE); g.fillRect(0, 0, getWidth(), getHeight()); //
+	 * super.paint(g); Iterator<Shape> it = model.getShapes().iterator(); while
+	 * (it.hasNext()) { it.next().draw(g); } }
+	 */
+	@Override
+	protected void paintComponent(Graphics g) {
+	    super.paintComponent(g);
+
+	    Iterator<Shape> it = model.getShapes().iterator();
+	    while (it.hasNext()) {
+	        it.next().draw(g);
+	    }
 	}
+
 
 	public int getSelected() 
 	{

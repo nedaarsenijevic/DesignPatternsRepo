@@ -44,12 +44,25 @@ public class UpdatePointCmd extends UpdateShapeCmd  {
 	        t.setY(s.getY());
 	        t.setColor(s.getColor());
 	}
-
 	@Override
 	public String toString() {
+
+	    if (undoMode) {
+	        return "Point reverted to previous state:\n" +
+	               "FROM: " + newState + "\n" +
+	               "TO:   " + oldState;
+	    }
+
+	    if (redoMode) {
+	        return "Point re-applied to modified state:\n" +
+	               "OLD: " + oldState + "\n" +
+	               "NEW: " + newState;
+	    }
+
 	    return "Modified Point:\n" +
-	           "OLD: " + oldState.toString() + "\n" +
-	           "NEW: " + newState.toString();
+	           "OLD: " + oldState + "\n" +
+	           "NEW: " + newState;
 	}
+
 
 }

@@ -8,6 +8,10 @@ public abstract class UpdateShapeCmd implements Command {
 	protected Shape newState;         // novo stanje (iz dijaloga)
 	protected Shape oldState;   
 	
+	protected boolean undoMode = false;
+	public boolean redoMode;
+
+	
 	public UpdateShapeCmd(Shape originalShape, Shape providedNewState) {
 		
         this.originalShape = originalShape;
@@ -24,13 +28,15 @@ public abstract class UpdateShapeCmd implements Command {
 		
 		oldState = cloneShape(originalShape);  
 		applyState(originalShape, newState);  
-        
+		undoMode = false;
+
 	}
 
 	@Override
 	public void unexecute() {
 		// TODO Auto-generated method stub
         applyState(originalShape, oldState);  
+        undoMode = true;
 
 		
 	}
